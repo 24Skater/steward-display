@@ -1,0 +1,104 @@
+# Publish the container image when a version tag is pushed.
+#
+# So an operator can `pull` rather than `build`. The image is published to GHCR
+# as ghcr.io/<owner>/steward-display.
+#
+#   git tag -a v0.1.0 -m "Steward Display 0.1.0"
+#   git push origin v0.1.0
+#
+# Nothing here fires on a branch push. A tag is refused unless its commit is on
+# main and its version matches package.json, so a tag cannot publish an image
+# that claims one version and reports another.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  # The tag is not trustworthy on its own: it can be pushed at any commit.
+  verify:
+    name: Verify the tagged commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history, so origin/main exists for the ancestor check below.
+          fetch-depth: 0
+
+      - name: The tagged commit is on main
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          if ! git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "::error::Commit $SHA is not on main. Tag a commit that has been merged."
+            exit 1
+          fi
+
+      - name: The tag matches package.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG#v}"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [ "$PKG_VERSION" != "$VERSION" ]; then
+            echo "::error::package.json is version $PKG_VERSION, but the tag $TAG expects $VERSION. Bump the version, or tag the right commit."
+            exit 1
+          fi
+
+  images:
+    name: Build and push the image
+    needs: verify
+    runs-on: ubuntu-latest
+    # packages: write is granted to this job only, the one that pushes.
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # GHCR image names must be lower case.
+      - name: Lower-case repository name
+        id: name
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: echo "repo=${REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Sign in to the registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tags and labels
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/${{ steps.name.outputs.repo }}
+          # Pre-releases (v1.0.0-rc.1) get only the full version tag: the action
+          # does not emit a major.minor tag for them, and `latest` is disabled
+          # by the contains() check, so a candidate never moves a floating tag.
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable=${{ !contains(github.ref_name, '-') }}
+
+      - name: Build and push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

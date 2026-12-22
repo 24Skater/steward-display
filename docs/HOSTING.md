@@ -23,6 +23,8 @@ docker compose logs app | grep '\[setup\]'
 
 Or choose one in advance with `SETUP_CODE` in `.env`.
 
+**Published image.** Pushing a version tag (`git tag -a v0.1.0 -m "Steward Display 0.1.0"` then `git push origin v0.1.0`) publishes `ghcr.io/24skater/steward-display:0.1.0`. Pull it with `docker pull ghcr.io/24skater/steward-display:0.1.0`. It applies migrations on start, as described below.
+
 On every start the container applies any new database migrations, then starts the server. An
 up-to-date database makes that a no-op. Set `SKIP_MIGRATIONS=true` to run them some other way.
 
