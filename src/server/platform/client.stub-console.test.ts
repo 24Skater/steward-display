@@ -1,0 +1,153 @@
+// @vitest-environment node
+import { createPublicKey, generateKeyPairSync, randomUUID } from "node:crypto";
+import { createServer, type ServerResponse } from "node:http";
+import type { AddressInfo } from "node:net";
+import { exportJWK, importPKCS8, SignJWT } from "jose";
+import { afterEach, describe, expect, it } from "vitest";
+import { PlatformClient, PlatformUnavailableError } from "./client";
+
+const ORG_ID = "0a4c2b8e-5f1d-4a2b-9c3e-7d8f1a2b3c4d";
+const HOUR = 60 * 60 * 1000;
+
+type Mode = "ok" | "hang" | "stall";
+
+let close: (() => void) | undefined;
+afterEach(() => close?.());
+
+/** A real console on 127.0.0.1 that can hang, stall a body, or answer for another church. */
+async function stubConsole() {
+  const { privateKey } = generateKeyPairSync("ed25519");
+  const pem = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
+  const jwk = { ...(await exportJWK(createPublicKey(pem))), kid: "k", alg: "EdDSA" };
+  const state = {
+    token: "ok" as Mode,
+    jwks: "ok" as Mode,
+    orgId: ORG_ID,
+    product: "ACTIVE",
+    calls: 0,
+    now: Date.now(),
+  };
+  let url = "";
+
+  const answer = async (res: ServerResponse, mode: Mode, body: () => Promise<unknown>) => {
+    if (mode === "hang") return;
+    res.writeHead(200, { "content-type": "application/json" });
+    if (mode === "stall") return void res.write("{");
+    res.end(JSON.stringify(await body()));
+  };
+
+  const server = createServer((req, res) => {
+    if (req.url === "/.well-known/jwks.json") {
+      return void answer(res, state.jwks, async () => ({ keys: [jwk] }));
+    }
+    state.calls += 1;
+    void answer(res, state.token, async () => {
+      const token = await new SignJWT({
+        org: { id: state.orgId, slug: "grace", status: "ACTIVE" },
+        entitlements: { app: { state: state.product, limits: {}, expiresAt: null } },
+      })
+        .setProtectedHeader({ alg: "EdDSA", kid: "k" })
+        .setIssuer(url)
+        .setAudience("steward-apps")
+        .setExpirationTime(Math.floor(state.now / 1000) + 300)
+        .sign(await importPKCS8(pem, "EdDSA"));
+      return { token, issuer: url };
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  close = () => {
+    server.closeAllConnections();
+    server.close();
+  };
+
+  const client = new PlatformClient({
+    consoleUrl: url,
+    serviceToken: "stw_svc_test",
+    now: () => state.now,
+    requestTimeoutMs: 200,
+  });
+  return { state, client };
+}
+
+const unavailable = PlatformUnavailableError;
+
+describe("a console that hangs", () => {
+  it("is not asked again for 30 seconds, with nothing cached", async () => {
+    const { state, client } = await stubConsole();
+    state.token = "hang";
+
+    await expect(client.getState(ORG_ID, "app")).rejects.toThrow(unavailable);
+    state.now += 29_000;
+    await expect(client.getState(ORG_ID, "app")).rejects.toThrow(unavailable);
+    expect(state.calls).toBe(1);
+
+    state.now += 2_000;
+    await expect(client.getState(ORG_ID, "app")).rejects.toThrow(unavailable);
+    expect(state.calls).toBe(2);
+  });
+
+  it("serves the cache at once, and still counts 24h from the last success", async () => {
+    const { state, client } = await stubConsole();
+    await client.getSnapshot(ORG_ID);
+    state.token = "hang";
+
+    state.now += 24 * HOUR - 10_000;
+    expect((await client.getSnapshot(ORG_ID)).degraded).toBe(false);
+    state.now += 5_000;
+    expect((await client.getSnapshot(ORG_ID)).stale).toBe(true);
+    state.now += 10_000;
+    expect((await client.getSnapshot(ORG_ID)).degraded).toBe(true);
+    expect(state.calls).toBe(2);
+  });
+
+  it("never turns a cached refusal into access", async () => {
+    const { state, client } = await stubConsole();
+    state.product = "REVOKED";
+    await client.getSnapshot(ORG_ID);
+    state.token = "hang";
+
+    for (const later of [2 * HOUR, 48 * HOUR]) {
+      state.now += later;
+      expect(await client.getState(ORG_ID, "app")).toBe("REVOKED");
+    }
+  });
+});
+
+describe("a body that stalls after the headers", () => {
+  it("is cut off by the request timeout", async () => {
+    const { state, client } = await stubConsole();
+    state.token = "stall";
+
+    await expect(client.getState(ORG_ID, "app")).rejects.toThrow(unavailable);
+  }, 2_000);
+
+  it("from the key endpoint leaves the keys already held in use", async () => {
+    const { state, client } = await stubConsole();
+    await client.getSnapshot(ORG_ID);
+    state.jwks = "stall";
+    state.now += 25 * HOUR;
+
+    expect((await client.getSnapshot(ORG_ID)).stale).toBe(false);
+  }, 2_000);
+});
+
+describe("a validly signed token for another church", () => {
+  it("is refused when nothing is cached", async () => {
+    const { state, client } = await stubConsole();
+    state.orgId = randomUUID();
+
+    await expect(client.getState(ORG_ID, "app")).rejects.toThrow(unavailable);
+  });
+
+  it("does not replace a cached refusal", async () => {
+    const { state, client } = await stubConsole();
+    state.product = "REVOKED";
+    await client.getSnapshot(ORG_ID);
+    state.orgId = randomUUID();
+    state.product = "ACTIVE";
+    state.now += 61_000;
+
+    expect(await client.getState(ORG_ID, "app")).toBe("REVOKED");
+  });
+});
