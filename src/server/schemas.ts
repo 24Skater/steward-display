@@ -35,7 +35,7 @@ export const mediaUrl = z
 
 const URL_KEYS = new Set(["src", "url", "href", "image", "imageUrl", "poster"]);
 
-const widgetConfig = z.record(z.unknown()).superRefine((config, ctx) => {
+const widgetConfig = z.record(z.string(), z.unknown()).superRefine((config, ctx) => {
   for (const [key, value] of Object.entries(config)) {
     if (URL_KEYS.has(key) && typeof value === "string" && !mediaUrl.safeParse(value).success) {
       ctx.addIssue({
