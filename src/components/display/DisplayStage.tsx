@@ -83,8 +83,9 @@ export function DisplayStage({ screen, timeZone, weather, overlay }: DisplayStag
               backgroundSize: "cover",
             }}
           >
+            {/* shrink-0: this is a flex item wider than most browsers, and must be scaled, not squeezed. */}
             <div
-              className="relative text-white"
+              className="relative shrink-0 text-white"
               style={{
                 width: dims.w,
                 height: dims.h,
