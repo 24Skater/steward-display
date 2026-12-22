@@ -19,6 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: sh scripts/ci/check-platform-boundaries.sh
+      # release.yml refuses a tag that does not match this, so without it nothing can be published.
+      - name: package.json has a release version
+        run: node -e 'if (!/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(require("./package.json").version ?? "")) { console.error("::error::package.json needs a version like 1.2.3"); process.exit(1) }'
 
   quality:
     name: Format, lint, typecheck, test, build
