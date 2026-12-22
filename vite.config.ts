@@ -8,7 +8,7 @@ import tsConfigPaths from "vite-tsconfig-paths";
 // Builds a Node server (.output/server/index.mjs) so the app runs in Docker
 // behind the ecosystem's Caddy edge, like the other Steward apps.
 export default defineConfig(({ command }) => ({
-  server: { host: "::", port: 8080 },
+  server: { port: 8080 },
   css: { transformer: "lightningcss" },
   resolve: {
     dedupe: [
