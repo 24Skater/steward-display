@@ -16,6 +16,7 @@
     "db:migrate": "prisma migrate dev && prisma generate",
     "db:deploy": "prisma migrate deploy",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "postinstall": "prisma generate"
   },
   "dependencies": {
@@ -91,6 +92,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "^22.16.5",
     "@types/nodemailer": "7.0.12",
     "@types/pg": "^8.23.1",

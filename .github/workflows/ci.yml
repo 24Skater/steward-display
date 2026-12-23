@@ -47,6 +47,14 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build
+      - run: bunx playwright install --with-deps chromium
+      - name: Browser tests
+        env:
+          # The integration tests wipe theirs, so the browser tests get their own.
+          E2E_DATABASE_URL: postgresql://display:display@localhost:5432/display_e2e
+        run: |
+          PGPASSWORD=display createdb -h localhost -U display display_e2e
+          bun run test:e2e
 
   docker:
     name: Docker image
