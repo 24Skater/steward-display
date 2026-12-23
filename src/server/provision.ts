@@ -34,7 +34,7 @@ import { isPlatformRequest } from "./platform/service-token";
  */
 
 const provisionSchema = z.object({
-  orgId: z.string().uuid(),
+  orgId: z.guid(),
   slug: z.string().min(2).max(31),
   organizationName: z.string().trim().min(1).max(200),
   ownerEmail: z.string().email().optional(),
