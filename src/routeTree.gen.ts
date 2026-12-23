@@ -9,45 +9,34 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TvRouteImport } from './routes/tv'
-import { Route as SetupRouteImport } from './routes/setup'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as AdminRouteImport } from './routes/_admin'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SetupRouteImport } from './routes/setup'
+import { Route as TvRouteImport } from './routes/tv'
 import { Route as AdminIndexRouteImport } from './routes/_admin.index'
-import { Route as VerifyEmailTokenRouteImport } from './routes/verify-email.$token'
-import { Route as ResetPasswordTokenRouteImport } from './routes/reset-password.$token'
-import { Route as InviteTokenRouteImport } from './routes/invite.$token'
-import { Route as AdminWidgetsRouteImport } from './routes/_admin.widgets'
-import { Route as AdminTvsRouteImport } from './routes/_admin.tvs'
-import { Route as AdminTeamRouteImport } from './routes/_admin.team'
-import { Route as AdminSettingsRouteImport } from './routes/_admin.settings'
-import { Route as AdminPresetsRouteImport } from './routes/_admin.presets'
 import { Route as AdminAccountRouteImport } from './routes/_admin.account'
-import { Route as ScreensIdPreviewRouteImport } from './routes/screens.$id.preview'
-import { Route as ApiTvScreenRouteImport } from './routes/api.tv.screen'
-import { Route as ApiTvPairRouteImport } from './routes/api.tv.pair'
-import { Route as ApiInternalProvisionRouteImport } from './routes/api.internal.provision'
+import { Route as AdminPresetsRouteImport } from './routes/_admin.presets'
+import { Route as AdminSettingsRouteImport } from './routes/_admin.settings'
+import { Route as AdminTeamRouteImport } from './routes/_admin.team'
+import { Route as AdminTvsRouteImport } from './routes/_admin.tvs'
+import { Route as AdminWidgetsRouteImport } from './routes/_admin.widgets'
+import { Route as InviteTokenRouteImport } from './routes/invite.$token'
+import { Route as ResetPasswordTokenRouteImport } from './routes/reset-password.$token'
+import { Route as VerifyEmailTokenRouteImport } from './routes/verify-email.$token'
 import { Route as AdminScreensNewRouteImport } from './routes/_admin.screens.new'
-import { Route as ApiTvPairStatusRouteImport } from './routes/api.tv.pair.status'
-import { Route as ApiAuthSsoStartRouteImport } from './routes/api.auth.sso.start'
-import { Route as ApiAuthSsoCallbackRouteImport } from './routes/api.auth.sso.callback'
-import { Route as AdminScreensIdQuickRouteImport } from './routes/_admin.screens.$id.quick'
+import { Route as ApiInternalProvisionRouteImport } from './routes/api.internal.provision'
+import { Route as ApiTvPairRouteImport } from './routes/api.tv.pair'
+import { Route as ApiTvScreenRouteImport } from './routes/api.tv.screen'
+import { Route as ScreensIdPreviewRouteImport } from './routes/screens.$id.preview'
 import { Route as AdminScreensIdEditRouteImport } from './routes/_admin.screens.$id.edit'
+import { Route as AdminScreensIdQuickRouteImport } from './routes/_admin.screens.$id.quick'
+import { Route as ApiAuthSsoCallbackRouteImport } from './routes/api.auth.sso.callback'
+import { Route as ApiAuthSsoStartRouteImport } from './routes/api.auth.sso.start'
+import { Route as ApiTvPairStatusRouteImport } from './routes/api.tv.pair.status'
 
-const TvRoute = TvRouteImport.update({
-  id: '/tv',
-  path: '/tv',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SetupRoute = SetupRouteImport.update({
-  id: '/setup',
-  path: '/setup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const AdminRoute = AdminRouteImport.update({
+  id: '/_admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -55,8 +44,19 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/_admin',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetupRoute = SetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TvRoute = TvRouteImport.update({
+  id: '/tv',
+  path: '/tv',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -64,39 +64,9 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const VerifyEmailTokenRoute = VerifyEmailTokenRouteImport.update({
-  id: '/verify-email/$token',
-  path: '/verify-email/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordTokenRoute = ResetPasswordTokenRouteImport.update({
-  id: '/reset-password/$token',
-  path: '/reset-password/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InviteTokenRoute = InviteTokenRouteImport.update({
-  id: '/invite/$token',
-  path: '/invite/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminWidgetsRoute = AdminWidgetsRouteImport.update({
-  id: '/widgets',
-  path: '/widgets',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminTvsRoute = AdminTvsRouteImport.update({
-  id: '/tvs',
-  path: '/tvs',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminTeamRoute = AdminTeamRouteImport.update({
-  id: '/team',
-  path: '/team',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSettingsRoute = AdminSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const AdminAccountRoute = AdminAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminPresetsRoute = AdminPresetsRouteImport.update({
@@ -104,29 +74,39 @@ const AdminPresetsRoute = AdminPresetsRouteImport.update({
   path: '/presets',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAccountRoute = AdminAccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AdminRoute,
 } as any)
-const ScreensIdPreviewRoute = ScreensIdPreviewRouteImport.update({
-  id: '/screens/$id/preview',
-  path: '/screens/$id/preview',
+const AdminTeamRoute = AdminTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTvsRoute = AdminTvsRouteImport.update({
+  id: '/tvs',
+  path: '/tvs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminWidgetsRoute = AdminWidgetsRouteImport.update({
+  id: '/widgets',
+  path: '/widgets',
+  getParentRoute: () => AdminRoute,
+} as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTvScreenRoute = ApiTvScreenRouteImport.update({
-  id: '/api/tv/screen',
-  path: '/api/tv/screen',
+const ResetPasswordTokenRoute = ResetPasswordTokenRouteImport.update({
+  id: '/reset-password/$token',
+  path: '/reset-password/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTvPairRoute = ApiTvPairRouteImport.update({
-  id: '/api/tv/pair',
-  path: '/api/tv/pair',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiInternalProvisionRoute = ApiInternalProvisionRouteImport.update({
-  id: '/api/internal/provision',
-  path: '/api/internal/provision',
+const VerifyEmailTokenRoute = VerifyEmailTokenRouteImport.update({
+  id: '/verify-email/$token',
+  path: '/verify-email/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminScreensNewRoute = AdminScreensNewRouteImport.update({
@@ -134,30 +114,50 @@ const AdminScreensNewRoute = AdminScreensNewRouteImport.update({
   path: '/screens/new',
   getParentRoute: () => AdminRoute,
 } as any)
-const ApiTvPairStatusRoute = ApiTvPairStatusRouteImport.update({
-  id: '/status',
-  path: '/status',
-  getParentRoute: () => ApiTvPairRoute,
-} as any)
-const ApiAuthSsoStartRoute = ApiAuthSsoStartRouteImport.update({
-  id: '/api/auth/sso/start',
-  path: '/api/auth/sso/start',
+const ApiInternalProvisionRoute = ApiInternalProvisionRouteImport.update({
+  id: '/api/internal/provision',
+  path: '/api/internal/provision',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSsoCallbackRoute = ApiAuthSsoCallbackRouteImport.update({
-  id: '/api/auth/sso/callback',
-  path: '/api/auth/sso/callback',
+const ApiTvPairRoute = ApiTvPairRouteImport.update({
+  id: '/api/tv/pair',
+  path: '/api/tv/pair',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTvScreenRoute = ApiTvScreenRouteImport.update({
+  id: '/api/tv/screen',
+  path: '/api/tv/screen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScreensIdPreviewRoute = ScreensIdPreviewRouteImport.update({
+  id: '/screens/$id/preview',
+  path: '/screens/$id/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminScreensIdEditRoute = AdminScreensIdEditRouteImport.update({
+  id: '/screens/$id/edit',
+  path: '/screens/$id/edit',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminScreensIdQuickRoute = AdminScreensIdQuickRouteImport.update({
   id: '/screens/$id/quick',
   path: '/screens/$id/quick',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminScreensIdEditRoute = AdminScreensIdEditRouteImport.update({
-  id: '/screens/$id/edit',
-  path: '/screens/$id/edit',
-  getParentRoute: () => AdminRoute,
+const ApiAuthSsoCallbackRoute = ApiAuthSsoCallbackRouteImport.update({
+  id: '/api/auth/sso/callback',
+  path: '/api/auth/sso/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSsoStartRoute = ApiAuthSsoStartRouteImport.update({
+  id: '/api/auth/sso/start',
+  path: '/api/auth/sso/start',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTvPairStatusRoute = ApiTvPairStatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => ApiTvPairRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -341,25 +341,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tv': {
-      id: '/tv'
-      path: '/tv'
-      fullPath: '/tv'
-      preLoaderRoute: typeof TvRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/setup': {
-      id: '/setup'
-      path: '/setup'
-      fullPath: '/setup'
-      preLoaderRoute: typeof SetupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/_admin': {
+      id: '/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -369,11 +355,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_admin': {
-      id: '/_admin'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AdminRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/setup': {
+      id: '/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof SetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tv': {
+      id: '/tv'
+      path: '/tv'
+      fullPath: '/tv'
+      preLoaderRoute: typeof TvRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_admin/': {
@@ -383,53 +383,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/verify-email/$token': {
-      id: '/verify-email/$token'
-      path: '/verify-email/$token'
-      fullPath: '/verify-email/$token'
-      preLoaderRoute: typeof VerifyEmailTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password/$token': {
-      id: '/reset-password/$token'
-      path: '/reset-password/$token'
-      fullPath: '/reset-password/$token'
-      preLoaderRoute: typeof ResetPasswordTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/invite/$token': {
-      id: '/invite/$token'
-      path: '/invite/$token'
-      fullPath: '/invite/$token'
-      preLoaderRoute: typeof InviteTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_admin/widgets': {
-      id: '/_admin/widgets'
-      path: '/widgets'
-      fullPath: '/widgets'
-      preLoaderRoute: typeof AdminWidgetsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/_admin/tvs': {
-      id: '/_admin/tvs'
-      path: '/tvs'
-      fullPath: '/tvs'
-      preLoaderRoute: typeof AdminTvsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/_admin/team': {
-      id: '/_admin/team'
-      path: '/team'
-      fullPath: '/team'
-      preLoaderRoute: typeof AdminTeamRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/_admin/settings': {
-      id: '/_admin/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AdminSettingsRouteImport
+    '/_admin/account': {
+      id: '/_admin/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AdminAccountRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/presets': {
@@ -439,39 +397,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPresetsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/_admin/account': {
-      id: '/_admin/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AdminAccountRouteImport
+    '/_admin/settings': {
+      id: '/_admin/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/screens/$id/preview': {
-      id: '/screens/$id/preview'
-      path: '/screens/$id/preview'
-      fullPath: '/screens/$id/preview'
-      preLoaderRoute: typeof ScreensIdPreviewRouteImport
+    '/_admin/team': {
+      id: '/_admin/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof AdminTeamRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/tvs': {
+      id: '/_admin/tvs'
+      path: '/tvs'
+      fullPath: '/tvs'
+      preLoaderRoute: typeof AdminTvsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/widgets': {
+      id: '/_admin/widgets'
+      path: '/widgets'
+      fullPath: '/widgets'
+      preLoaderRoute: typeof AdminWidgetsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/tv/screen': {
-      id: '/api/tv/screen'
-      path: '/api/tv/screen'
-      fullPath: '/api/tv/screen'
-      preLoaderRoute: typeof ApiTvScreenRouteImport
+    '/reset-password/$token': {
+      id: '/reset-password/$token'
+      path: '/reset-password/$token'
+      fullPath: '/reset-password/$token'
+      preLoaderRoute: typeof ResetPasswordTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/tv/pair': {
-      id: '/api/tv/pair'
-      path: '/api/tv/pair'
-      fullPath: '/api/tv/pair'
-      preLoaderRoute: typeof ApiTvPairRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/internal/provision': {
-      id: '/api/internal/provision'
-      path: '/api/internal/provision'
-      fullPath: '/api/internal/provision'
-      preLoaderRoute: typeof ApiInternalProvisionRouteImport
+    '/verify-email/$token': {
+      id: '/verify-email/$token'
+      path: '/verify-email/$token'
+      fullPath: '/verify-email/$token'
+      preLoaderRoute: typeof VerifyEmailTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_admin/screens/new': {
@@ -481,26 +453,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminScreensNewRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/api/tv/pair/status': {
-      id: '/api/tv/pair/status'
-      path: '/status'
-      fullPath: '/api/tv/pair/status'
-      preLoaderRoute: typeof ApiTvPairStatusRouteImport
-      parentRoute: typeof ApiTvPairRoute
-    }
-    '/api/auth/sso/start': {
-      id: '/api/auth/sso/start'
-      path: '/api/auth/sso/start'
-      fullPath: '/api/auth/sso/start'
-      preLoaderRoute: typeof ApiAuthSsoStartRouteImport
+    '/api/internal/provision': {
+      id: '/api/internal/provision'
+      path: '/api/internal/provision'
+      fullPath: '/api/internal/provision'
+      preLoaderRoute: typeof ApiInternalProvisionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/sso/callback': {
-      id: '/api/auth/sso/callback'
-      path: '/api/auth/sso/callback'
-      fullPath: '/api/auth/sso/callback'
-      preLoaderRoute: typeof ApiAuthSsoCallbackRouteImport
+    '/api/tv/pair': {
+      id: '/api/tv/pair'
+      path: '/api/tv/pair'
+      fullPath: '/api/tv/pair'
+      preLoaderRoute: typeof ApiTvPairRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/tv/screen': {
+      id: '/api/tv/screen'
+      path: '/api/tv/screen'
+      fullPath: '/api/tv/screen'
+      preLoaderRoute: typeof ApiTvScreenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/screens/$id/preview': {
+      id: '/screens/$id/preview'
+      path: '/screens/$id/preview'
+      fullPath: '/screens/$id/preview'
+      preLoaderRoute: typeof ScreensIdPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_admin/screens/$id/edit': {
+      id: '/_admin/screens/$id/edit'
+      path: '/screens/$id/edit'
+      fullPath: '/screens/$id/edit'
+      preLoaderRoute: typeof AdminScreensIdEditRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/_admin/screens/$id/quick': {
       id: '/_admin/screens/$id/quick'
@@ -509,12 +495,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminScreensIdQuickRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/_admin/screens/$id/edit': {
-      id: '/_admin/screens/$id/edit'
-      path: '/screens/$id/edit'
-      fullPath: '/screens/$id/edit'
-      preLoaderRoute: typeof AdminScreensIdEditRouteImport
-      parentRoute: typeof AdminRoute
+    '/api/auth/sso/callback': {
+      id: '/api/auth/sso/callback'
+      path: '/api/auth/sso/callback'
+      fullPath: '/api/auth/sso/callback'
+      preLoaderRoute: typeof ApiAuthSsoCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/sso/start': {
+      id: '/api/auth/sso/start'
+      path: '/api/auth/sso/start'
+      fullPath: '/api/auth/sso/start'
+      preLoaderRoute: typeof ApiAuthSsoStartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tv/pair/status': {
+      id: '/api/tv/pair/status'
+      path: '/status'
+      fullPath: '/api/tv/pair/status'
+      preLoaderRoute: typeof ApiTvPairStatusRouteImport
+      parentRoute: typeof ApiTvPairRoute
     }
   }
 }

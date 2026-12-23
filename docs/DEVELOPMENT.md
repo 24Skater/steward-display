@@ -31,6 +31,16 @@ database they are allowed to wipe; without it they are skipped locally and fail 
 bring that database's schema up to date with `scripts/migrate.mjs`, the same runner the Docker
 image uses.
 
+Browser tests (`e2e/`) run against the production build and set up a church in a database of
+their own:
+
+```sh
+docker exec steward-display-db psql -U display -c "CREATE DATABASE display_e2e"
+bunx playwright install chromium
+bun run build
+E2E_DATABASE_URL="postgresql://display:display@localhost:5432/display_e2e" bun run test:e2e
+```
+
 ## How the server is laid out
 
 - `src/server.ts` wraps every request: it refuses cross-site writes, works out which church the
