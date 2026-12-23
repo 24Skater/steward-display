@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Screen, WidgetInstance } from "@/types";
-import { getCanvasSize } from "@/types";
+import { getCanvasSize, getScreenDimensions } from "@/types";
 import { GRID_COLS, GRID_ROWS } from "@/lib/gridConstants";
 import { WidgetRenderer } from "./WidgetRenderer";
 import { useEditorStore } from "@/store/editorStore";
@@ -367,6 +367,7 @@ function CanvasStage({
 
 export function Canvas({ screen }: { screen: Screen }) {
   const dims = getCanvasSize(screen);
+  const resolution = getScreenDimensions(screen);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [autoZoom, setAutoZoom] = useState(0.5);
   const zoom = useEditorStore((s) => s.zoom);
@@ -567,7 +568,7 @@ export function Canvas({ screen }: { screen: Screen }) {
 
       <div className="pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs shadow-steward-md">
         <span className="font-medium text-muted-foreground">
-          {dims.w}×{dims.h}
+          {resolution.w}×{resolution.h}
         </span>
         <span className="text-border">|</span>
         <Tooltip>
