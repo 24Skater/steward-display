@@ -1,3 +1,4 @@
+import { textSize } from "@/lib/textSize";
 import { SetupHint } from "./SetupHint";
 
 export interface TextConfig {
@@ -11,10 +12,7 @@ export function TextWidget({ config }: { config: TextConfig }) {
     <div
       className={`flex h-full w-full items-center justify-center p-4 text-${config.align ?? "left"}`}
     >
-      <p
-        className="w-full leading-snug whitespace-pre-wrap"
-        style={{ fontSize: "clamp(0.875rem, 3cqw, 2rem)" }}
-      >
+      <p className="w-full leading-snug whitespace-pre-wrap" style={{ fontSize: textSize(2.5) }}>
         {config.text}
       </p>
     </div>

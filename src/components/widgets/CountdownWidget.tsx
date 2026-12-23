@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTimeZone, wallTimeToInstant } from "@/lib/timezone";
+import { textSize } from "@/lib/textSize";
 import { SetupHint } from "./SetupHint";
 
 export interface CountdownConfig {
@@ -39,7 +40,7 @@ export function CountdownWidget({ config }: { config: CountdownConfig }) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-4">
       {config.label && (
-        <p className="opacity-80" style={{ fontSize: "clamp(0.875rem, 2.5cqw, 1.5rem)" }}>
+        <p className="opacity-80" style={{ fontSize: textSize(2) }}>
           {config.label}
         </p>
       )}
@@ -48,13 +49,13 @@ export function CountdownWidget({ config }: { config: CountdownConfig }) {
           <div key={u} className="flex flex-col items-center">
             <span
               className="font-bold tabular-nums leading-none"
-              style={{ fontSize: "clamp(2rem, 10cqw, 7rem)" }}
+              style={{ fontSize: "min(14cqw, 40cqh)" }}
             >
               {String(d[u]).padStart(2, "0")}
             </span>
             <span
               className="mt-1 text-xs uppercase tracking-wider opacity-70"
-              style={{ fontSize: "clamp(0.6rem, 1.5cqw, 1rem)" }}
+              style={{ fontSize: "max(1.25rem, 2.5cqw)" }}
             >
               {u}
             </span>

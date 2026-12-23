@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Screen, WidgetInstance } from "@/types";
-import { getScreenDimensions } from "@/types";
+import { getCanvasSize } from "@/types";
 import { GRID_COLS, GRID_ROWS } from "@/lib/gridConstants";
 import { WidgetRenderer } from "./WidgetRenderer";
 import { useEditorStore } from "@/store/editorStore";
@@ -193,7 +193,7 @@ function CanvasStage({
   const toggleSelect = useEditorStore((s) => s.toggleSelect);
   const select = useEditorStore((s) => s.select);
   const dragPreview = useEditorStore((s) => s.dragPreview);
-  const dims = getScreenDimensions(screen);
+  const dims = getCanvasSize(screen);
 
   // Compute snap-alignment guides: when the dragged widget's edges/centers match
   // another widget's edges/centers (or the canvas edges/center) within the snap grid,
@@ -366,7 +366,7 @@ function CanvasStage({
 }
 
 export function Canvas({ screen }: { screen: Screen }) {
-  const dims = getScreenDimensions(screen);
+  const dims = getCanvasSize(screen);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [autoZoom, setAutoZoom] = useState(0.5);
   const zoom = useEditorStore((s) => s.zoom);
