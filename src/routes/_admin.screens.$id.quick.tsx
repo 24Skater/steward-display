@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, Check, Loader2, MonitorOff, TriangleAlert } from "lucide-react";
+import { ArrowLeft, MonitorOff } from "lucide-react";
 
+import { SaveIndicator } from "@/components/editor/SaveIndicator";
 import {
   CONTENT_WIDGETS,
   WidgetContentForm,
@@ -9,7 +10,7 @@ import {
 import { EmptyState } from "@/components/layout/EmptyState";
 import { Button } from "@/components/ui/button";
 import { getWidgetDefinition } from "@/lib/widgetRegistry";
-import { useScreenStore, type SaveStatus } from "@/store/screenStore";
+import { useScreenStore } from "@/store/screenStore";
 import type { WidgetInstance } from "@/types";
 
 /**
@@ -27,22 +28,6 @@ export const Route = createFileRoute("/_admin/screens/$id/quick")({
 /** Top to bottom, then left to right: the order people read the screen in. */
 function readingOrder(a: WidgetInstance, b: WidgetInstance): number {
   return a.y - b.y || a.x - b.x;
-}
-
-function SaveIndicator({ status }: { status: SaveStatus | undefined }) {
-  const [icon, text, tone] =
-    status === "error"
-      ? [<TriangleAlert key="i" className="h-4 w-4" />, "Not saved", "text-destructive"]
-      : status === "pending" || status === "saving"
-        ? [<Loader2 key="i" className="h-4 w-4 animate-spin" />, "Saving…", "text-muted-foreground"]
-        : status === "conflict"
-          ? [<TriangleAlert key="i" className="h-4 w-4" />, "Changed elsewhere", "text-destructive"]
-          : [<Check key="i" className="h-4 w-4 text-emerald" />, "Saved", "text-muted-foreground"];
-  return (
-    <span role="status" aria-live="polite" className={`flex items-center gap-1 text-sm ${tone}`}>
-      {icon} {text}
-    </span>
-  );
 }
 
 function QuickEditPage() {
