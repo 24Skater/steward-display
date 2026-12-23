@@ -18,6 +18,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Canvas, GRID_COLS, GRID_ROWS } from "@/components/editor/Canvas";
 import { WidgetPanel } from "@/components/editor/WidgetPanel";
 import { PropertiesPanel } from "@/components/editor/PropertiesPanel";
+import { SaveIndicator } from "@/components/editor/SaveIndicator";
 import { LayoutTemplatePicker } from "@/components/editor/LayoutTemplates";
 import { instantiateTemplate, type LayoutTemplate } from "@/lib/layoutTemplates";
 import { useScreenStore } from "@/store/screenStore";
@@ -43,6 +44,7 @@ function EditorPage() {
   const { id } = Route.useParams();
   const screen = useScreenStore((s) => s.screens.find((x) => x.id === id));
   const hydrated = useScreenStore((s) => s.hydrated);
+  const saveStatus = useScreenStore((s) => s.saveStatus[id]);
   const isPhone = useIsMobile();
   const [layoutOnPhone, setLayoutOnPhone] = useState(false);
   const updateScreen = useScreenStore((s) => s.updateScreen);
@@ -271,7 +273,7 @@ function EditorPage() {
                 {screen.name}
               </button>
             )}
-            <span className="text-xs text-muted-foreground">Auto-saved</span>
+            <SaveIndicator status={saveStatus} />
           </div>
           <div className="flex items-center gap-2">
             <Tooltip>
