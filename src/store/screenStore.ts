@@ -215,7 +215,7 @@ export const useScreenStore = create<ScreenState>((set, get) => {
           resolution: input.resolution ?? "1920x1080",
           customWidth: input.customWidth,
           customHeight: input.customHeight,
-          backgroundColor: input.backgroundColor ?? "#0B1220",
+          backgroundColor: input.backgroundColor ?? "#0D1B2E",
           backgroundImage: input.backgroundImage,
           showWatermark: input.showWatermark ?? false,
           widgets: input.widgets ?? [],

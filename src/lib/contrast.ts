@@ -113,17 +113,18 @@ const p = (
   bgVar: string,
 ): PairDef => ({ name, fg, bg, use, fgVar, bgVar });
 
-// Brand tokens — single source of truth for the audit.
-const LIGHT = {
+// The values @steward-apps/tokens and its Display theme give src/styles.css.
+// contrast.test.ts fails when the package moves on and these do not.
+export const LIGHT = {
   parchment: "#faf7f2",
   warmSurface: "#f5eed8",
   surface: "#ffffff",
-  navy: "#1b2a41",
-  navyDeep: "#0d1b2e",
+  navy: "#0d1b2e",
   gold: "#e8b847",
   goldDark: "#c49a2e",
-  blue: "#2563eb",
-  ink: "#0d1b2e",
+  violet: "#7c3aed",
+  link: "#2563eb",
+  focusRing: "#2563eb",
   mutedFg: "#57647a",
   border: "#b8a778",
   emerald: "#15803d",
@@ -132,24 +133,31 @@ const LIGHT = {
   white: "#ffffff",
 } as const;
 
-const DARK = {
-  bg: "#060f1a",
-  surface: "#0d1b2e",
-  secondary: "#1e2f4a",
-  parchmentText: "#f5eed8",
-  mutedFg: "#a89878",
-  border: "#3d5878",
+export const DARK = {
+  bg: "#1a2740",
+  surface: "#1e2f4a",
+  text: "#f8fafc",
+  mutedFg: "#94a3b8",
+  border: "#334155",
   gold: "#e8b847",
-  blue: "#2563eb",
-  emerald: "#16a34a",
-  red: "#dc2626",
-  navy: "#1b2a41",
+  violet: "#a78bfa",
+  link: "#60a5fa",
+  emerald: "#22c55e",
+  red: "#f87171",
+  navy: "#0d1b2e",
 } as const;
 
 export const LIGHT_PAIRS: PairDef[] = [
-  p("Body text on parchment", LIGHT.ink, LIGHT.parchment, "body", "--ink", "--parchment"),
-  p("Body text on white card", LIGHT.ink, LIGHT.surface, "body", "--ink", "--surface"),
-  p("Body text on warm surface", LIGHT.ink, LIGHT.warmSurface, "body", "--ink", "--warm-surface"),
+  p("Body text on parchment", LIGHT.navy, LIGHT.parchment, "body", "--foreground", "--parchment"),
+  p("Body text on white card", LIGHT.navy, LIGHT.surface, "body", "--foreground", "--surface"),
+  p(
+    "Body text on warm surface",
+    LIGHT.navy,
+    LIGHT.warmSurface,
+    "body",
+    "--foreground",
+    "--warm-surface",
+  ),
   p("Muted text on parchment", LIGHT.mutedFg, LIGHT.parchment, "body", "--muted-fg", "--parchment"),
   p("Muted text on white card", LIGHT.mutedFg, LIGHT.surface, "body", "--muted-fg", "--surface"),
   p(
@@ -177,15 +185,15 @@ export const LIGHT_PAIRS: PairDef[] = [
     "--sidebar",
   ),
   p(
-    "White text on Steward Blue",
+    "White text on violet (selected)",
     LIGHT.white,
-    LIGHT.blue,
+    LIGHT.violet,
     "body",
-    "--primary-foreground",
-    "--blue",
+    "--violet-foreground",
+    "--violet",
   ),
-  p("Blue link on parchment", LIGHT.blue, LIGHT.parchment, "body", "--blue", "--parchment"),
-  p("Blue link on white card", LIGHT.blue, LIGHT.surface, "body", "--blue", "--surface"),
+  p("Blue link on parchment", LIGHT.link, LIGHT.parchment, "body", "--blue", "--parchment"),
+  p("Blue link on white card", LIGHT.link, LIGHT.surface, "body", "--blue", "--surface"),
   p(
     "White text on emerald (success)",
     LIGHT.white,
@@ -218,28 +226,21 @@ export const LIGHT_PAIRS: PairDef[] = [
     "--border",
     "--parchment",
   ),
-  p("Focus ring (blue) vs parchment", LIGHT.blue, LIGHT.parchment, "ui", "--ring", "--parchment"),
+  p("Selection vs parchment", LIGHT.violet, LIGHT.parchment, "ui", "--violet", "--parchment"),
+  p(
+    "Focus ring (blue) vs parchment",
+    LIGHT.focusRing,
+    LIGHT.parchment,
+    "ui",
+    "--ring",
+    "--parchment",
+  ),
   p("Gold focus ring vs navy sidebar", LIGHT.gold, LIGHT.navy, "ui", "--sidebar-ring", "--sidebar"),
 ];
 
 export const DARK_PAIRS: PairDef[] = [
-  p("Body text on dark bg", DARK.parchmentText, DARK.bg, "body", "--foreground", "--background"),
-  p(
-    "Body text on dark surface",
-    DARK.parchmentText,
-    DARK.surface,
-    "body",
-    "--foreground",
-    "--surface",
-  ),
-  p(
-    "Body text on dark secondary",
-    DARK.parchmentText,
-    DARK.secondary,
-    "body",
-    "--foreground",
-    "--secondary",
-  ),
+  p("Body text on dark bg", DARK.text, DARK.bg, "body", "--foreground", "--background"),
+  p("Body text on dark surface", DARK.text, DARK.surface, "body", "--foreground", "--surface"),
   p("Muted text on dark bg", DARK.mutedFg, DARK.bg, "body", "--muted-fg", "--background"),
   p("Muted text on dark surface", DARK.mutedFg, DARK.surface, "body", "--muted-fg", "--surface"),
   p(
@@ -250,9 +251,26 @@ export const DARK_PAIRS: PairDef[] = [
     "--primary-foreground",
     "--primary",
   ),
+  p(
+    "Dark text on violet (selected)",
+    DARK.bg,
+    DARK.violet,
+    "body",
+    "--violet-foreground",
+    "--violet",
+  ),
+  p(
+    "Dark text on red (destructive)",
+    DARK.bg,
+    DARK.red,
+    "body",
+    "--destructive-foreground",
+    "--destructive",
+  ),
+  p("Success on dark surface", DARK.emerald, DARK.surface, "body", "--emerald", "--surface"),
   p("Gold link on dark bg", DARK.gold, DARK.bg, "body", "--primary", "--background"),
   p("Gold link on dark surface", DARK.gold, DARK.surface, "body", "--primary", "--surface"),
-  p("Blue accent on dark surface", DARK.blue, DARK.surface, "large", "--blue", "--surface"),
+  p("Blue link on dark surface", DARK.link, DARK.surface, "body", "--blue", "--surface"),
   p(
     "Border vs dark bg (decorative)",
     DARK.border,

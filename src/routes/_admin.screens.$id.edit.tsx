@@ -329,7 +329,7 @@ function EditorPage() {
 
           <DragOverlay>
             {activeDrag?.source === "palette" && activeDrag.widgetType && (
-              <div className="rounded-md border border-blue bg-card px-3 py-2 text-sm font-medium shadow-steward-md">
+              <div className="rounded-md border border-violet bg-card px-3 py-2 text-sm font-medium shadow-steward-md">
                 {getWidgetDefinition(activeDrag.widgetType)?.label}
               </div>
             )}

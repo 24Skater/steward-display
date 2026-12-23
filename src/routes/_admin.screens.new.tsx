@@ -34,7 +34,7 @@ function NewScreenPage() {
   const [resolution, setResolution] = useState<ScreenResolution>("1920x1080");
   const [customWidth, setCustomWidth] = useState(1920);
   const [customHeight, setCustomHeight] = useState(1080);
-  const [backgroundColor, setBackgroundColor] = useState("#0B1220");
+  const [backgroundColor, setBackgroundColor] = useState("#0D1B2E");
 
   const [busy, setBusy] = useState(false);
 

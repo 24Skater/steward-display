@@ -11,10 +11,10 @@
 /*
  * Steward Display design system.
  *
- * Brand primitives come from @steward-apps/tokens; Display's palette and the
- * shadcn aliases are defined on :root, dark mode under [data-theme="dark"].
+ * Every colour comes from @steward-apps/tokens and its Display theme, which
+ * switch themselves under [data-theme="dark"]. Nothing here names a hex.
  * @theme inline maps them to Tailwind utilities (bg-navy, text-ink, etc.).
- * Hex values appear ONLY in this file — components reference utilities/tokens.
+ * Components reference those utilities.
  */
 
 @theme inline {
@@ -35,6 +35,8 @@
   --color-gold-dark: var(--gold-dark);
   --color-parchment: var(--parchment);
   --color-warm-surface: var(--warm-surface);
+  --color-violet: var(--violet);
+  --color-violet-foreground: var(--violet-foreground);
   --color-blue: var(--blue);
   --color-emerald: var(--emerald);
   --color-amber: var(--amber);
@@ -105,19 +107,19 @@
   --navy-deep: var(--st-fg); /* foreground and marks */
   --gold: var(--st-color-brand-gold);
   --gold-dark: var(--st-color-brand-goldDark);
-  --blue: var(--st-color-brand-blue);
-  --emerald: var(--st-success); /* brand emerald darkened so white text on it is AA */
+  --violet: var(--st-accent); /* Display's own colour: what is selected */
+  --violet-foreground: var(--st-accentFg);
+  --blue: var(--st-link);
+  --emerald: var(--st-success);
   --amber: var(--st-color-brand-amber);
-  --red: var(--st-color-brand-red);
+  --red: var(--st-danger);
   --ink: var(--st-color-neutral-ink);
   --slate: var(--st-color-neutral-slate);
-  --muted-fg: var(--st-muted); /* AA on parchment */
-  --surface: var(--st-color-neutral-surface);
+  --muted-fg: var(--st-muted);
+  --surface: var(--st-surface);
   --subtle: var(--st-color-neutral-subtle);
-  --parchment: var(--st-color-neutral-warmSubtle);
-  --warm-surface: var(--st-color-neutral-warmSurface);
-  --line: var(--st-border); /* borders that delimit drop zones: 3:1 on parchment */
-  --wash: #f1ead6; /* shadcn "muted" fill, between parchment and warm surface */
+  --parchment: var(--st-bg);
+  --warm-surface: var(--st-surfaceMuted);
 
   /* Shadcn aliases mapped to the palette above */
   --background: var(--parchment);
@@ -127,75 +129,32 @@
   --popover: var(--surface);
   --popover-foreground: var(--navy-deep);
   --primary: var(--gold);
-  --primary-foreground: var(--navy);
+  --primary-foreground: var(--st-fg-on-primary);
   --secondary: var(--warm-surface);
-  --secondary-foreground: var(--navy);
-  --muted: var(--wash);
+  --secondary-foreground: var(--navy-deep);
+  --muted: var(--warm-surface);
   --muted-foreground: var(--muted-fg);
   --accent: var(--warm-surface);
-  --accent-foreground: var(--navy);
+  --accent-foreground: var(--navy-deep);
   --destructive: var(--red);
-  --destructive-foreground: var(--surface);
-  --border: var(--line);
-  --input: var(--line);
-  --ring: var(--blue);
+  --destructive-foreground: var(--st-dangerFg);
+  --border: var(--st-border);
+  --input: var(--st-border);
+  --ring: var(--st-focusRing);
 
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: var(--navy);
-  --sidebar-foreground: var(--warm-surface);
-  --sidebar-primary: var(--gold);
-  --sidebar-primary-foreground: var(--navy);
-  --sidebar-accent: var(--navy-deep);
-  --sidebar-accent-foreground: var(--warm-surface);
+  --chart-1: var(--st-chart1);
+  --chart-2: var(--st-chart2);
+  --chart-3: var(--st-chart3);
+  --chart-4: var(--st-chart4);
+  --chart-5: var(--st-chart5);
+  --sidebar: var(--st-sidebar-bg);
+  --sidebar-foreground: var(--st-sidebar-fg);
+  --sidebar-primary: var(--st-sidebar-active);
+  --sidebar-primary-foreground: var(--st-sidebar-active-fg);
+  --sidebar-accent: var(--st-sidebar-border);
+  --sidebar-accent-foreground: var(--st-sidebar-fg);
   --sidebar-border: var(--st-sidebar-border);
   --sidebar-ring: var(--gold);
-}
-
-.dark,
-[data-theme="dark"] {
-  --surface: #0d1b2e;
-  --subtle: #060f1a;
-  --ink: #f5eed8;
-  --slate: #cbd5e1;
-  --muted-fg: #a89878;
-
-  --background: #060f1a;
-  --foreground: #f5eed8;
-  --card: #0d1b2e;
-  --card-foreground: #f5eed8;
-  --popover: #0d1b2e;
-  --popover-foreground: #f5eed8;
-  --primary: #e8b847;
-  --primary-foreground: #1b2a41;
-  --secondary: #1e2f4a;
-  --secondary-foreground: #f5eed8;
-  --muted: #1a2740;
-  --muted-foreground: #a89878;
-  --accent: #1e2f4a;
-  --accent-foreground: #f5eed8;
-  --destructive: #dc2626;
-  --destructive-foreground: #ffffff;
-  --border: #3d5878;
-  --input: #3d5878;
-  --ring: #e8b847;
-
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #0d1b2e;
-  --sidebar-foreground: #f5eed8;
-  --sidebar-primary: #e8b847;
-  --sidebar-primary-foreground: #1b2a41;
-  --sidebar-accent: #1e2f4a;
-  --sidebar-accent-foreground: #f5eed8;
-  --sidebar-border: #1a2f4a;
-  --sidebar-ring: #e8b847;
 }
 
 @layer base {

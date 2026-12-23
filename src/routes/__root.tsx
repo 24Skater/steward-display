@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Steward" },
       // Admin app and TV views are private: never index them (server.ts also sends X-Robots-Tag).
       { name: "robots", content: "noindex, nofollow" },
-      { name: "theme-color", content: "#1B2A41" },
+      { name: "theme-color", content: "#0D1B2E" },
       { property: "og:title", content: "Steward Display" },
       {
         property: "og:description",
