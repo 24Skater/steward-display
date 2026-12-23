@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { bodySizeRefusal, isSameOriginWrite, isSetupPath } from "./server/gate";
+import { healthResponse } from "./server/health";
 import { announceSetupCode } from "./server/setup-code";
 import { runInOrg } from "./server/org-context";
 import { resolveOrg } from "./server/org-resolver";
@@ -103,6 +104,11 @@ async function handle(request: Request, env: unknown, ctx: unknown): Promise<Res
   }
   const sizeRefusal = bodySizeRefusal(request);
   if (sizeRefusal) return plainResponse(sizeRefusal, "That request body is not acceptable.");
+
+  // Before the hostname picks a church: Docker asks from inside, by address.
+  if (request.method === "GET" && new URL(request.url).pathname === "/api/health") {
+    return healthResponse();
+  }
 
   const handler = await getServerEntry();
   const run = async () =>

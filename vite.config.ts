@@ -9,6 +9,8 @@ import tsConfigPaths from "vite-tsconfig-paths";
 // behind the ecosystem's Caddy edge, like the other Steward apps.
 export default defineConfig(({ command }) => ({
   server: { port: 8080 },
+  // Names this build, so a TV can tell when the server has moved on to another one.
+  define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
   css: { transformer: "lightningcss" },
   resolve: {
     dedupe: [
