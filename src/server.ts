@@ -25,7 +25,10 @@ async function getServerEntry(): Promise<ServerEntry> {
 
 // h3 swallows in-handler throws into a normal 500 Response with body
 // {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.
-async function normalizeCatastrophicSsrResponse(response: Response): Promise<Response> {
+async function normalizeCatastrophicSsrResponse(
+  request: Request,
+  response: Response,
+): Promise<Response> {
   if (response.status < 500) return response;
   const contentType = response.headers.get("content-type") ?? "";
   if (!contentType.includes("application/json")) return response;
@@ -35,7 +38,11 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
     return response;
   }
 
-  console.error(consumeLastCapturedError() ?? new Error(`h3 swallowed SSR error: ${body}`));
+  const cause = consumeLastCapturedError();
+  // Leaving a page mid-request also ends up here. With no other cause, that is not a fault.
+  if (cause || !request.signal.aborted) {
+    console.error(cause ?? new Error(`h3 swallowed SSR error: ${body}`));
+  }
   return new Response(renderErrorPage(), {
     status: 500,
     headers: { "content-type": "text/html; charset=utf-8" },
@@ -98,7 +105,8 @@ async function handle(request: Request, env: unknown, ctx: unknown): Promise<Res
   if (sizeRefusal) return plainResponse(sizeRefusal, "That request body is not acceptable.");
 
   const handler = await getServerEntry();
-  const run = async () => normalizeCatastrophicSsrResponse(await handler.fetch(request, env, ctx));
+  const run = async () =>
+    normalizeCatastrophicSsrResponse(request, await handler.fetch(request, env, ctx));
 
   if (isPlatformCall(new URL(request.url).pathname)) return run();
 
