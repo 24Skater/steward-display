@@ -183,6 +183,22 @@
     color: inherit;
   }
 
+  /* The editor's outlines, in monitor pixels (--px) because the canvas is scaled.
+     White around the violet, so it shows on a screen of any colour. */
+  .widget-tile {
+    outline: var(--px) solid rgb(255 255 255 / 0.15);
+  }
+  .widget-tile:hover {
+    outline-color: var(--violet);
+  }
+  .widget-tile[data-selected],
+  .widget-tile:has(> :focus-visible) {
+    /* Inside the widget, or the edge of the screen would cut it off. */
+    outline: calc(var(--px) * 2) solid var(--violet);
+    outline-offset: calc(var(--px) * -2);
+    box-shadow: 0 0 0 calc(var(--px) * 1.5) white;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

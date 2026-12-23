@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { useFieldLabel } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<"textarea">>(
@@ -11,6 +12,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<"tex
           className,
         )}
         ref={ref}
+        aria-labelledby={useFieldLabel()}
         {...props}
       />
     );
