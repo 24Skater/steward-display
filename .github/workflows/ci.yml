@@ -48,7 +48,7 @@ jobs:
       - run: bun run format:check
       - run: bun run lint
       - run: bun run typecheck
-      - run: bun run test
+      - run: bun run test:coverage
       - run: bun run build
       - run: bunx playwright install --with-deps chromium
       - name: Browser tests
