@@ -3,13 +3,13 @@ import { createPublicKey, generateKeyPairSync, randomUUID } from "node:crypto";
 import { createServer, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { exportJWK, importPKCS8, SignJWT } from "jose";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { PlatformClient, PlatformUnavailableError } from "./client";
 
 const ORG_ID = "0a4c2b8e-5f1d-4a2b-9c3e-7d8f1a2b3c4d";
 const HOUR = 60 * 60 * 1000;
 
-type Mode = "ok" | "hang" | "stall";
+type Mode = "ok" | "hang" | "stall" | "empty" | "error";
 
 let close: (() => void) | undefined;
 afterEach(() => close?.());
@@ -25,15 +25,21 @@ async function stubConsole() {
     orgId: ORG_ID,
     product: "ACTIVE",
     calls: 0,
+    closed: 0,
     now: Date.now(),
   };
   let url = "";
 
   const answer = async (res: ServerResponse, mode: Mode, body: () => Promise<unknown>) => {
     if (mode === "hang") return;
+    if (mode === "error") {
+      // A body that never ends: only the client can close this one.
+      res.on("close", () => (state.closed += 1));
+      return void res.writeHead(503).write("{");
+    }
     res.writeHead(200, { "content-type": "application/json" });
     if (mode === "stall") return void res.write("{");
-    res.end(JSON.stringify(await body()));
+    res.end(JSON.stringify(mode === "empty" ? {} : await body()));
   };
 
   const server = createServer((req, res) => {
@@ -61,13 +67,15 @@ async function stubConsole() {
     server.close();
   };
 
+  const warnings: string[] = [];
   const client = new PlatformClient({
     consoleUrl: url,
     serviceToken: "stw_svc_test",
     now: () => state.now,
     requestTimeoutMs: 200,
+    onWarning: (message) => warnings.push(message),
   });
-  return { state, client };
+  return { state, client, warnings };
 }
 
 const unavailable = PlatformUnavailableError;
@@ -149,5 +157,64 @@ describe("a validly signed token for another church", () => {
     state.now += 61_000;
 
     expect(await client.getState(ORG_ID, "app")).toBe("REVOKED");
+  });
+});
+
+describe("a key endpoint that answers 200 without keys", () => {
+  it("leaves the keys already held in use", async () => {
+    const { state, client } = await stubConsole();
+    await client.getSnapshot(ORG_ID);
+    state.jwks = "empty";
+    state.now += 25 * HOUR;
+
+    expect((await client.getSnapshot(ORG_ID)).stale).toBe(false);
+  });
+
+  it("is asked again at the next refresh when no keys are held", async () => {
+    const { state, client } = await stubConsole();
+    state.jwks = "empty";
+    await expect(client.getState(ORG_ID, "app")).rejects.toThrow(unavailable);
+    state.jwks = "ok";
+    state.now += 31_000;
+
+    expect(await client.getState(ORG_ID, "app")).toBe("ACTIVE");
+  });
+});
+
+describe("an error answer", () => {
+  it("does not leave its connection open", async () => {
+    const { state, client } = await stubConsole();
+    state.token = "error";
+
+    await expect(client.getState(ORG_ID, "app")).rejects.toThrow(unavailable);
+    await vi.waitFor(() => expect(state.closed).toBe(1));
+  });
+});
+
+describe("a failure for one church", () => {
+  it("does not hold back another", async () => {
+    const { state, client } = await stubConsole();
+    state.token = "error";
+    await expect(client.getState(ORG_ID, "app")).rejects.toThrow(unavailable);
+    state.token = "ok";
+    state.orgId = randomUUID();
+
+    expect(await client.getState(state.orgId, "app")).toBe("ACTIVE");
+  });
+});
+
+describe("the warning when a cached answer stands in", () => {
+  it("says read-only only once the fail-open window has passed", async () => {
+    const { state, client, warnings } = await stubConsole();
+    await client.getSnapshot(ORG_ID);
+    state.token = "error";
+
+    state.now += 2 * HOUR;
+    await client.getSnapshot(ORG_ID);
+    expect(warnings.at(-1)).not.toMatch(/read-only/);
+
+    state.now += 23 * HOUR;
+    await client.getSnapshot(ORG_ID);
+    expect(warnings.at(-1)).toMatch(/now read-only/);
   });
 });

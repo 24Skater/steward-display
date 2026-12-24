@@ -154,7 +154,13 @@ export class PlatformClient {
     } catch (error) {
       this.failures.set(orgId, { at: this.now(), error });
       if (cached) {
-        this.onWarning("The console is unreachable; using cached entitlements.", error);
+        const expired = this.now() - cached.fetchedAt >= this.failOpenWindowMs;
+        this.onWarning(
+          expired
+            ? "The console is unreachable beyond the fail-open window; this church is now read-only."
+            : "The console is unreachable; using cached entitlements.",
+          error,
+        );
       }
       return this.fallback(orgId, cached, error);
     }
@@ -223,10 +229,12 @@ export class PlatformClient {
     if (!force && fresh && this.jwks) return this.jwks;
 
     try {
-      this.jwks = await this.requestJson<JSONWebKeySet>(
+      const body = await this.requestJson<JSONWebKeySet>(
         `${this.consoleUrl}/.well-known/jwks.json`,
         {},
       );
+      if (!Array.isArray(body?.keys)) throw new Error("JWKS response has no keys array.");
+      this.jwks = body;
     } catch (error) {
       // Keys we already hold are better than none; a failed refetch is not a
       // reason to stop verifying tokens we can still verify.
@@ -247,6 +255,8 @@ export class PlatformClient {
       return (await response.json()) as T;
     } finally {
       clearTimeout(timer);
+      // An error answer is never read, and would keep its socket open.
+      controller.abort();
     }
   }
 }
