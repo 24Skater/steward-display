@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Screen, WidgetInstance } from "@/types";
-import { getScreenDimensions } from "@/types";
+import { getCanvasSize, getScreenDimensions } from "@/types";
 import { GRID_COLS, GRID_ROWS } from "@/lib/gridConstants";
 import { getWidgetDefinition } from "@/lib/widgetRegistry";
 import { WidgetRenderer } from "./WidgetRenderer";
@@ -200,7 +200,7 @@ function CanvasStage({
   const toggleSelect = useEditorStore((s) => s.toggleSelect);
   const select = useEditorStore((s) => s.select);
   const dragPreview = useEditorStore((s) => s.dragPreview);
-  const dims = getScreenDimensions(screen);
+  const dims = getCanvasSize(screen);
 
   // Compute snap-alignment guides: when the dragged widget's edges/centers match
   // another widget's edges/centers (or the canvas edges/center) within the snap grid,
@@ -373,7 +373,8 @@ function CanvasStage({
 }
 
 export function Canvas({ screen }: { screen: Screen }) {
-  const dims = getScreenDimensions(screen);
+  const dims = getCanvasSize(screen);
+  const resolution = getScreenDimensions(screen);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [autoZoom, setAutoZoom] = useState(0.5);
   const zoom = useEditorStore((s) => s.zoom);
@@ -574,7 +575,7 @@ export function Canvas({ screen }: { screen: Screen }) {
 
       <div className="pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs shadow-steward-md">
         <span className="font-medium text-muted-foreground">
-          {dims.w}×{dims.h}
+          {resolution.w}×{resolution.h}
         </span>
         <span className="text-border">|</span>
         <Tooltip>

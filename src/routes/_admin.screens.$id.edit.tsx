@@ -23,7 +23,7 @@ import { LayoutTemplatePicker } from "@/components/editor/LayoutTemplates";
 import { instantiateTemplate, type LayoutTemplate } from "@/lib/layoutTemplates";
 import { useScreenStore } from "@/store/screenStore";
 import { useEditorStore } from "@/store/editorStore";
-import { getScreenDimensions, type WidgetType } from "@/types";
+import { getCanvasSize, type WidgetType } from "@/types";
 import { getWidgetDefinition } from "@/lib/widgetRegistry";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -143,7 +143,7 @@ function EditorPage() {
     );
   }
 
-  const dims = getScreenDimensions(screen);
+  const dims = getCanvasSize(screen);
   const cellW = dims.w / GRID_COLS;
   const cellH = dims.h / GRID_ROWS;
   const effective = zoom || 0.5;
