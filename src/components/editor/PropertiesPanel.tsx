@@ -46,8 +46,8 @@ import { getPresetsForWidget, type WidgetPreset } from "@/lib/widgetPresets";
 import { usePresetStore, type CustomPreset } from "@/store/presetStore";
 import { WidgetRenderer } from "./WidgetRenderer";
 
-const BG_SWATCHES = ["", "#0B1220", "#111827", "#FFFFFF", "#FEF3C7", "#DBEAFE", "#FCE7F3"];
-const TEXT_SWATCHES = ["#FFFFFF", "#0B1220", "#F59E0B", "#DC2626", "#2563EB", "#16A34A"];
+const BG_SWATCHES = ["", "#0D1B2E", "#111827", "#FFFFFF", "#FEF3C7", "#DBEAFE", "#FCE7F3"];
+const TEXT_SWATCHES = ["#FFFFFF", "#0D1B2E", "#F59E0B", "#DC2626", "#2563EB", "#16A34A"];
 
 export function PropertiesPanel({
   screen,
@@ -233,7 +233,7 @@ export function PropertiesPanel({
                 <button
                   type="button"
                   onClick={() => setEditorPreset({ mode: "create" })}
-                  className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-foreground hover:border-blue hover:text-blue"
+                  className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-foreground hover:border-violet hover:text-violet"
                 >
                   <Plus className="h-3 w-3" /> Save current
                 </button>
@@ -249,7 +249,7 @@ export function PropertiesPanel({
                       onMouseEnter={() => setPreviewPreset(p)}
                       onMouseLeave={() => setPreviewPreset(null)}
                       title={p.description}
-                      className="rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-blue hover:bg-blue/10 hover:text-blue"
+                      className="rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-violet hover:bg-violet/10 hover:text-violet"
                     >
                       {p.label}
                     </button>
@@ -266,7 +266,7 @@ export function PropertiesPanel({
                     {customPresets.map((p) => (
                       <div
                         key={p.id}
-                        className="group inline-flex items-stretch overflow-hidden rounded-full border border-border bg-background text-[11px] font-medium text-foreground transition-colors hover:border-blue"
+                        className="group inline-flex items-stretch overflow-hidden rounded-full border border-border bg-background text-[11px] font-medium text-foreground transition-colors hover:border-violet"
                         onMouseEnter={() => setPreviewPreset(p)}
                         onMouseLeave={() => setPreviewPreset(null)}
                       >
@@ -274,7 +274,7 @@ export function PropertiesPanel({
                           type="button"
                           onClick={() => applyPreset(p)}
                           title={p.description}
-                          className="px-2.5 py-1 hover:text-blue"
+                          className="px-2.5 py-1 hover:text-violet"
                         >
                           {p.label}
                         </button>
@@ -334,7 +334,7 @@ export function PropertiesPanel({
                           onClick={() => {
                             applyPresetWithUndo(previewPreset);
                           }}
-                          className="inline-flex items-center gap-1 rounded-md bg-blue px-1.5 py-0.5 text-[10px] font-medium text-white hover:bg-blue/90"
+                          className="inline-flex items-center gap-1 rounded-md bg-violet px-1.5 py-0.5 text-[10px] font-medium text-white hover:bg-violet/90"
                         >
                           Apply
                         </button>
@@ -668,7 +668,7 @@ function ColorBlock({
             onClick={() => onChange(s)}
             className={
               "h-6 w-6 rounded-md border transition-transform hover:scale-110 " +
-              (value === s ? "border-blue ring-2 ring-blue/40" : "border-border")
+              (value === s ? "border-violet ring-2 ring-violet/40" : "border-border")
             }
             style={
               s

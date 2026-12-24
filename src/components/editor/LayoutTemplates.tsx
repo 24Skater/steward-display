@@ -11,7 +11,7 @@ export function LayoutTemplatePicker({
   return (
     <div className="mx-auto w-full max-w-4xl py-12">
       <div className="mb-8 text-center">
-        <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue/10 text-blue">
+        <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet/10 text-violet">
           <Sparkles className="h-6 w-6" />
         </div>
         <h2 className="text-2xl font-bold text-foreground">Pick a starting layout</h2>
@@ -27,14 +27,14 @@ export function LayoutTemplatePicker({
             key={t.id}
             type="button"
             onClick={() => onChoose(t)}
-            className="group flex flex-col rounded-xl border border-border bg-card p-4 text-left transition-all hover:border-blue hover:shadow-steward-md"
+            className="group flex flex-col rounded-xl border border-border bg-card p-4 text-left transition-all hover:border-violet hover:shadow-steward-md"
           >
             <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-subtle">
               <div className="absolute inset-0">
                 {t.preview.map((p, i) => (
                   <div
                     key={i}
-                    className="absolute rounded border border-blue/40 bg-blue/15 transition-colors group-hover:border-blue group-hover:bg-blue/25"
+                    className="absolute rounded border border-violet/40 bg-violet/15 transition-colors group-hover:border-violet group-hover:bg-violet/25"
                     style={{
                       left: `${(p.x / 24) * 100}%`,
                       top: `${(p.y / 16) * 100}%`,
@@ -42,7 +42,7 @@ export function LayoutTemplatePicker({
                       height: `${(p.h / 16) * 100}%`,
                     }}
                   >
-                    <span className="flex h-full items-center justify-center text-[10px] font-medium text-blue/80">
+                    <span className="flex h-full items-center justify-center text-[10px] font-medium text-violet/80">
                       {p.label}
                     </span>
                   </div>

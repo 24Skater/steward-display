@@ -17,11 +17,11 @@ function PaletteItem({ def, onAdd }: { def: WidgetDefinition; onAdd: (t: WidgetT
       {...listeners}
       {...attributes}
       onDoubleClick={() => onAdd(def.type)}
-      className={`group flex w-full items-center gap-3 rounded-md border border-border bg-card p-2 text-left transition-colors hover:border-blue hover:bg-accent ${
+      className={`group flex w-full items-center gap-3 rounded-md border border-border bg-card p-2 text-left transition-colors hover:border-violet hover:bg-accent ${
         isDragging ? "opacity-50" : ""
       }`}
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-foreground group-hover:bg-blue group-hover:text-white">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-foreground group-hover:bg-violet group-hover:text-violet-foreground">
         <Icon className="h-4 w-4" />
       </span>
       <span className="min-w-0 flex-1">

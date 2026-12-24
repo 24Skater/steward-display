@@ -78,7 +78,7 @@ function SwatchRow({
           onClick={() => onChange(s)}
           className={
             "h-6 w-6 rounded-md border transition-transform hover:scale-110 " +
-            (value === s ? "border-blue ring-2 ring-blue/40" : "border-border")
+            (value === s ? "border-violet ring-2 ring-violet/40" : "border-border")
           }
           style={{ background: s }}
           aria-label={`Use ${s}`}
@@ -202,9 +202,9 @@ export function WidgetConfigForm({
           <div className="space-y-1.5">
             <Label className="text-xs font-medium text-foreground">Live preview</Label>
             <div
-              className="overflow-hidden rounded-md border border-border"
+              className="widget-surface overflow-hidden rounded-md border border-border"
               style={{
-                backgroundColor: (widget.style?.backgroundColor as string) || "#0B1220",
+                backgroundColor: (widget.style?.backgroundColor as string) || "#0D1B2E",
                 color: (widget.style?.textColor as string) || "#FFFFFF",
                 height: 140,
                 containerType: "size",
@@ -242,7 +242,7 @@ export function WidgetConfigForm({
             label="Title color"
             value={cfg.titleColor ?? ""}
             onChange={(v) => set("titleColor", v)}
-            swatches={["#FFFFFF", "#0B1220", "#2563EB", "#DC2626", "#16A34A", "#D97706"]}
+            swatches={["#FFFFFF", "#0D1B2E", "#2563EB", "#DC2626", "#16A34A", "#D97706"]}
             allowClear
           />
           <Field label={`Title size (${cfg.titleSize ?? 5})`} hint="Shrinks to fit a small widget">
@@ -277,7 +277,7 @@ export function WidgetConfigForm({
             label="Body color"
             value={cfg.bodyColor ?? ""}
             onChange={(v) => set("bodyColor", v)}
-            swatches={["#FFFFFF", "#0B1220", "#2563EB", "#DC2626", "#16A34A", "#D97706"]}
+            swatches={["#FFFFFF", "#0D1B2E", "#2563EB", "#DC2626", "#16A34A", "#D97706"]}
             allowClear
           />
           <Field label={`Body size (${cfg.bodySize ?? 3})`} hint="Shrinks to fit a small widget">

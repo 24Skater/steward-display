@@ -40,7 +40,7 @@ export const WIDGET_PRESETS: Record<string, WidgetPreset[]> = {
       label: "Welcome",
       description: "Centered greeting",
       config: { title: "Welcome!", body: "We're so glad you're here today.", align: "center" },
-      style: { backgroundColor: "#0B1220", textColor: "#FFFFFF", borderRadius: "16px" },
+      style: { backgroundColor: "#0D1B2E", textColor: "#FFFFFF", borderRadius: "16px" },
     },
     {
       id: "next-service",

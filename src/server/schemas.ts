@@ -21,7 +21,7 @@ const colour = z
   .string()
   .max(64)
   .regex(/^(#[0-9a-f]{3,8}|(rgba?|hsla?|oklch|oklab)\([0-9.,%\s/-]+\)|[a-z]{3,20})$/i, {
-    message: "Must be a colour like #1B2A41",
+    message: "Must be a colour like #0D1B2E",
   });
 const shortText = z.string().max(200);
 

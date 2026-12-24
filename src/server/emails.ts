@@ -24,7 +24,7 @@ function layout(
 <div style="max-width:520px;margin:0 auto;padding:32px 24px">
 <p style="margin:0 0 24px;font-weight:600">Steward &middot; Display</p>
 ${body}
-<p style="margin:24px 0"><a href="${escapeHtml(action.url)}" style="display:inline-block;background:#E8B847;color:#1B2A41;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${escapeHtml(action.label)}</a></p>
+<p style="margin:24px 0"><a href="${escapeHtml(action.url)}" style="display:inline-block;background:#E8B847;color:#0D1B2E;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${escapeHtml(action.label)}</a></p>
 <p style="margin:0 0 8px;font-size:13px;color:#57647A">Or paste this address into your browser:<br>${escapeHtml(action.url)}</p>
 <p style="margin:24px 0 0;font-size:13px;color:#57647A">${escapeHtml(footer)}</p>
 </div></body></html>`;

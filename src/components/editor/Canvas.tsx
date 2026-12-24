@@ -123,10 +123,10 @@ function WidgetTile({
       className={
         "outline-none " +
         (isDragging
-          ? "ring-2 ring-blue shadow-steward-lg"
+          ? "ring-2 ring-violet shadow-steward-lg"
           : selected
-            ? "ring-2 ring-blue ring-offset-2 ring-offset-transparent shadow-steward-md"
-            : "ring-1 ring-white/15 hover:ring-blue/60")
+            ? "ring-2 ring-violet ring-offset-2 ring-offset-transparent shadow-steward-md"
+            : "ring-1 ring-white/15 hover:ring-violet/60")
       }
     >
       <div
@@ -158,7 +158,7 @@ function WidgetTile({
                 key={dir}
                 onPointerDown={startResize(dir)}
                 className={
-                  "absolute z-20 h-2.5 w-2.5 rounded-sm border border-blue bg-card " +
+                  "absolute z-20 h-2.5 w-2.5 rounded-sm border border-violet bg-card " +
                   handleCursors[dir]
                 }
                 style={pos[dir]}
@@ -256,12 +256,12 @@ function CanvasStage({
       )}
       {showAlignment && (
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-blue/60" />
-          <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-blue/60" />
-          <div className="absolute left-1/3 top-0 h-full w-px bg-blue/25" />
-          <div className="absolute left-2/3 top-0 h-full w-px bg-blue/25" />
-          <div className="absolute left-0 top-1/3 h-px w-full bg-blue/25" />
-          <div className="absolute left-0 top-2/3 h-px w-full bg-blue/25" />
+          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-violet/60" />
+          <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-violet/60" />
+          <div className="absolute left-1/3 top-0 h-full w-px bg-violet/25" />
+          <div className="absolute left-2/3 top-0 h-full w-px bg-violet/25" />
+          <div className="absolute left-0 top-1/3 h-px w-full bg-violet/25" />
+          <div className="absolute left-0 top-2/3 h-px w-full bg-violet/25" />
         </div>
       )}
       {/* Rulers along the top and left edge of the stage */}
@@ -325,19 +325,19 @@ function CanvasStage({
           {guides.v.map((c) => (
             <div
               key={`gv-${c}`}
-              className="absolute top-0 h-full bg-[#FF3B82]"
+              className="absolute top-0 h-full bg-violet"
               style={{ left: c * cellW, width: Math.max(1, 1 / effective) }}
             />
           ))}
           {guides.h.map((r) => (
             <div
               key={`gh-${r}`}
-              className="absolute left-0 w-full bg-[#FF3B82]"
+              className="absolute left-0 w-full bg-violet"
               style={{ top: r * cellH, height: Math.max(1, 1 / effective) }}
             />
           ))}
           <div
-            className="absolute border border-blue/70 bg-blue/10"
+            className="absolute border border-violet/70 bg-violet/10"
             style={{
               left: dragPreview.x * cellW,
               top: dragPreview.y * cellH,
@@ -577,7 +577,9 @@ export function Canvas({ screen }: { screen: Screen }) {
               onClick={toggleGrid}
               className={
                 "inline-flex h-6 w-6 items-center justify-center rounded-full " +
-                (showGrid ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted")
+                (showGrid
+                  ? "bg-violet text-violet-foreground"
+                  : "text-muted-foreground hover:bg-muted")
               }
             >
               <Grid3x3 className="h-3.5 w-3.5" />
@@ -614,7 +616,9 @@ export function Canvas({ screen }: { screen: Screen }) {
               onClick={toggleSnap}
               className={
                 "inline-flex h-6 w-6 items-center justify-center rounded-full " +
-                (snapToGrid ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted")
+                (snapToGrid
+                  ? "bg-violet text-violet-foreground"
+                  : "text-muted-foreground hover:bg-muted")
               }
             >
               <Magnet className="h-3.5 w-3.5" />
@@ -651,7 +655,9 @@ export function Canvas({ screen }: { screen: Screen }) {
               onClick={toggleAlignment}
               className={
                 "inline-flex h-6 w-6 items-center justify-center rounded-full " +
-                (showAlignment ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted")
+                (showAlignment
+                  ? "bg-violet text-violet-foreground"
+                  : "text-muted-foreground hover:bg-muted")
               }
             >
               <AlignCenterVertical className="h-3.5 w-3.5" />
@@ -668,7 +674,9 @@ export function Canvas({ screen }: { screen: Screen }) {
               onClick={toggleRulers}
               className={
                 "inline-flex h-6 w-6 items-center justify-center rounded-full " +
-                (showRulers ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted")
+                (showRulers
+                  ? "bg-violet text-violet-foreground"
+                  : "text-muted-foreground hover:bg-muted")
               }
             >
               <Ruler className="h-3.5 w-3.5" />
@@ -685,7 +693,7 @@ export function Canvas({ screen }: { screen: Screen }) {
             <TooltipTrigger asChild>
               <button
                 onClick={() => setZoom(z)}
-                className={`rounded-full px-2 py-0.5 ${Math.abs(zoom - z) < 0.01 ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted"}`}
+                className={`rounded-full px-2 py-0.5 ${Math.abs(zoom - z) < 0.01 ? "bg-violet text-violet-foreground" : "text-muted-foreground hover:bg-muted"}`}
               >
                 {Math.round(z * 100)}%
               </button>
