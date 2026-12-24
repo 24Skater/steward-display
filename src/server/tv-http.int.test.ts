@@ -56,6 +56,7 @@ describeDb("the TV's HTTP contract", () => {
       handleTvScreen(screenRequest(paired.deviceToken), "203.0.113.7"),
     );
     expect(first.status).toBe(200);
+    expect(first.headers.get("x-steward-build")).toBeTruthy();
     const etag = first.headers.get("etag")!;
     expect((await first.json()).screen.name).toBe("Lobby");
 
