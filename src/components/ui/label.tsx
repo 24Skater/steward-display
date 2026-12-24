@@ -18,4 +18,8 @@ const Label = React.forwardRef<
 ));
 Label.displayName = LabelPrimitive.Root.displayName;
 
-export { Label };
+/** Inside a labelled field, the id of its label, which names whichever control the field holds. */
+const FieldLabelContext = React.createContext<string | undefined>(undefined);
+const useFieldLabel = () => React.useContext(FieldLabelContext);
+
+export { FieldLabelContext, Label, useFieldLabel };

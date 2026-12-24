@@ -375,6 +375,7 @@ export function PropertiesPanel({
             <div className="space-y-1.5">
               <Label className="text-xs font-medium">Corner radius</Label>
               <Input
+                aria-label="Corner radius"
                 value={widget.style?.borderRadius ?? ""}
                 placeholder="e.g. 12px"
                 onChange={(e) => patchStyle({ borderRadius: e.target.value })}
@@ -385,6 +386,7 @@ export function PropertiesPanel({
                 Opacity ({Math.round((widget.style?.opacity ?? 1) * 100)}%)
               </Label>
               <Slider
+                aria-label="Opacity"
                 value={[Math.round((widget.style?.opacity ?? 1) * 100)]}
                 min={0}
                 max={100}
@@ -612,6 +614,7 @@ function ToolbarButton({
         <button
           type="button"
           onClick={onClick}
+          aria-label={tooltip}
           className="inline-flex h-7 w-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
         >
           {children}
@@ -656,6 +659,7 @@ function ColorBlock({
         <Input
           value={value}
           placeholder="transparent"
+          aria-label={label}
           onChange={(e) => onChange(e.target.value)}
           className="flex-1 font-mono text-xs"
         />
@@ -714,6 +718,7 @@ function Stepper({
       <Label className="text-[11px] text-muted-foreground">{label}</Label>
       <Input
         type="number"
+        aria-label={label}
         min={min}
         max={max}
         value={value}

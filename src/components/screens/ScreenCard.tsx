@@ -50,7 +50,7 @@ export function ScreenCard({ screen }: { screen: Screen }) {
         <Link
           to="/screens/$id/edit"
           params={{ id: screen.id }}
-          className="block focus:outline-none"
+          className="block rounded-t-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
           aria-label={`Edit ${screen.name}`}
         >
           <div className="border-b border-border">
@@ -60,7 +60,7 @@ export function ScreenCard({ screen }: { screen: Screen }) {
 
         <div className="flex items-start justify-between gap-3 p-4">
           <div className="min-w-0 flex-1">
-            <h3 className="truncate text-h3 font-medium text-foreground">{screen.name}</h3>
+            <h2 className="truncate text-h3 font-medium text-foreground">{screen.name}</h2>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <Badge variant="secondary" className="font-normal">
                 {screen.resolution === "custom"
@@ -88,7 +88,7 @@ export function ScreenCard({ screen }: { screen: Screen }) {
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label="Screen options"
-              className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="rounded-md p-3 text-muted-foreground hover:bg-muted hover:text-foreground"
               onClick={(e) => e.stopPropagation()}
             >
               <MoreHorizontal className="h-4 w-4" />

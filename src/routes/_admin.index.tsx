@@ -77,6 +77,7 @@ function DashboardPage() {
         <div className="relative flex-1 min-w-[220px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Search screens"
             placeholder="Search screens"
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -84,7 +85,7 @@ function DashboardPage() {
           />
         </div>
         <Select value={orientation} onValueChange={setOrientation}>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger aria-label="Orientation" className="w-[180px]">
             <SelectValue placeholder="Orientation" />
           </SelectTrigger>
           <SelectContent>
@@ -94,7 +95,7 @@ function DashboardPage() {
           </SelectContent>
         </Select>
         <Select value={sort} onValueChange={setSort}>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger aria-label="Sort by" className="w-[180px]">
             <SelectValue placeholder="Sort by" />
           </SelectTrigger>
           <SelectContent>

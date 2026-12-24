@@ -1,7 +1,8 @@
+import { useId } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
+import { FieldLabelContext, Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -23,10 +24,13 @@ function Field({
   hint?: string;
   children: React.ReactNode;
 }) {
+  const id = useId();
   return (
     <div className="space-y-1.5">
-      <Label className="text-xs font-medium text-foreground">{label}</Label>
-      {children}
+      <Label id={id} className="text-xs font-medium text-foreground">
+        {label}
+      </Label>
+      <FieldLabelContext.Provider value={id}>{children}</FieldLabelContext.Provider>
       {hint && <p className="text-[11px] text-muted-foreground">{hint}</p>}
     </div>
   );
