@@ -1,3 +1,4 @@
+import { textSize } from "@/lib/textSize";
 import { SetupHint } from "./SetupHint";
 
 export interface EventEntry {
@@ -16,7 +17,7 @@ export function EventListWidget({ config }: { config: EventListConfig }) {
   return (
     <div className="flex h-full w-full flex-col gap-3 p-5">
       {config.title && (
-        <h3 className="font-semibold" style={{ fontSize: "clamp(1rem, 3cqw, 1.75rem)" }}>
+        <h3 className="font-semibold" style={{ fontSize: textSize(2.5) }}>
           {config.title}
         </h3>
       )}
@@ -26,15 +27,12 @@ export function EventListWidget({ config }: { config: EventListConfig }) {
             key={i}
             className="flex items-center justify-between gap-3 border-b border-white/10 pb-2 last:border-0"
           >
-            <span
-              className="truncate font-medium"
-              style={{ fontSize: "clamp(0.875rem, 2.5cqw, 1.5rem)" }}
-            >
+            <span className="truncate font-medium" style={{ fontSize: textSize(2) }}>
               {e.name}
             </span>
             <span
               className="shrink-0 rounded-md bg-white/10 px-2 py-1 tabular-nums"
-              style={{ fontSize: "clamp(0.75rem, 2cqw, 1.125rem)" }}
+              style={{ fontSize: textSize(1.6) }}
             >
               {e.date}
               {e.time ? ` · ${e.time}` : ""}

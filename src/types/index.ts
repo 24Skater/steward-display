@@ -91,6 +91,19 @@ export const RESOLUTION_DIMENSIONS: Record<
   "3840x2160": { w: 3840, h: 2160 },
 };
 
+/** The long side of the canvas every screen is drawn on before it is scaled to its TV. */
+const CANVAS_LONG_SIDE = 1920;
+
+/**
+ * The canvas a screen is drawn on: its own shape, at one fixed size. Text and
+ * padding are therefore the same share of the picture on a 4K screen as on 1080p.
+ */
+export function getCanvasSize(s: Screen): { w: number; h: number } {
+  const { w, h } = getScreenDimensions(s);
+  const scale = CANVAS_LONG_SIDE / Math.max(w, h);
+  return { w: w * scale, h: h * scale };
+}
+
 export function getScreenDimensions(s: Screen): { w: number; h: number } {
   if (s.resolution === "custom") {
     const w = s.customWidth ?? 1920;

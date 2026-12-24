@@ -22,7 +22,7 @@ export function DateWidget({ config }: { config: DateConfig }) {
   return (
     <div
       className="flex h-full w-full items-center justify-center text-center font-semibold"
-      style={{ fontSize: "clamp(1rem, 6cqw, 4rem)" }}
+      style={{ fontSize: "min(6cqw, 40cqh)" }}
     >
       {formatted}
     </div>

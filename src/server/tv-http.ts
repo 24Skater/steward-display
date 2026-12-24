@@ -1,3 +1,4 @@
+import { BUILD_HEADER, BUILD_ID } from "@/lib/tv/build";
 import { deviceForToken, payloadForDevice } from "./devices";
 import { UserError, toUserError } from "./errors";
 import { collectPairing, startPairing } from "./pairing";
@@ -94,9 +95,12 @@ export async function handleTvScreen(request: Request, ip: string): Promise<Resp
 
     const { payload, etag } = await payloadForDevice(device);
     if (request.headers.get("if-none-match") === etag) {
-      return new Response(null, { status: 304, headers: { etag, "cache-control": "no-store" } });
+      return new Response(null, {
+        status: 304,
+        headers: { etag, "cache-control": "no-store", [BUILD_HEADER]: BUILD_ID },
+      });
     }
-    return json(payload, 200, { etag });
+    return json(payload, 200, { etag, [BUILD_HEADER]: BUILD_ID });
   } catch (error) {
     return errorResponse(error);
   }

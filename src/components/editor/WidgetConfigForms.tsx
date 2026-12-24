@@ -245,7 +245,7 @@ export function WidgetConfigForm({
             swatches={["#FFFFFF", "#0D1B2E", "#2563EB", "#DC2626", "#16A34A", "#D97706"]}
             allowClear
           />
-          <Field label={`Title size (${cfg.titleSize ?? 5})`} hint="Scales with widget width">
+          <Field label={`Title size (${cfg.titleSize ?? 5})`} hint="Shrinks to fit a small widget">
             <Slider
               value={[cfg.titleSize ?? 5]}
               min={2}
@@ -280,7 +280,7 @@ export function WidgetConfigForm({
             swatches={["#FFFFFF", "#0D1B2E", "#2563EB", "#DC2626", "#16A34A", "#D97706"]}
             allowClear
           />
-          <Field label={`Body size (${cfg.bodySize ?? 3})`} hint="Scales with widget width">
+          <Field label={`Body size (${cfg.bodySize ?? 3})`} hint="Shrinks to fit a small widget">
             <Slider
               value={[cfg.bodySize ?? 3]}
               min={1}
