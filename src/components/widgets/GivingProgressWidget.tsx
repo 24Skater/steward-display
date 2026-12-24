@@ -1,3 +1,4 @@
+import { textSize } from "@/lib/textSize";
 import { SetupHint } from "./SetupHint";
 
 export interface GivingConfig {
@@ -25,18 +26,15 @@ export function GivingProgressWidget({ config }: { config: GivingConfig }) {
   return (
     <div className="flex h-full w-full flex-col justify-center gap-3 p-6">
       {config.label && (
-        <p className="font-semibold" style={{ fontSize: "clamp(1rem, 3cqw, 1.75rem)" }}>
+        <p className="font-semibold" style={{ fontSize: textSize(2.5) }}>
           {config.label}
         </p>
       )}
       <div className="flex items-baseline justify-between gap-4">
-        <span className="font-bold tabular-nums" style={{ fontSize: "clamp(1.25rem, 5cqw, 3rem)" }}>
+        <span className="font-bold tabular-nums" style={{ fontSize: textSize(4) }}>
           {fmt(current)}
         </span>
-        <span
-          className="opacity-70 tabular-nums"
-          style={{ fontSize: "clamp(0.875rem, 2.5cqw, 1.5rem)" }}
-        >
+        <span className="opacity-70 tabular-nums" style={{ fontSize: textSize(2) }}>
           of {fmt(goal)}
         </span>
       </div>
@@ -46,10 +44,7 @@ export function GivingProgressWidget({ config }: { config: GivingConfig }) {
           style={{ width: `${pct}%`, backgroundColor: accent }}
         />
       </div>
-      <p
-        className="text-right opacity-70 tabular-nums"
-        style={{ fontSize: "clamp(0.75rem, 2cqw, 1.125rem)" }}
-      >
+      <p className="text-right opacity-70 tabular-nums" style={{ fontSize: textSize(1.6) }}>
         {pct}%
       </p>
     </div>

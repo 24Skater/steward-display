@@ -65,6 +65,9 @@ the church's time zone from Settings, whatever zone the TV itself is set to. If 
 the last screen that loaded, including after a reboot. Unpairing a TV from the TVs page stops
 it at its next check and it shows a new code.
 
+After you update Steward Display, each TV reloads itself on its next check. TVs still running a
+version without this need reloading by hand once.
+
 Most smart-TV browsers work. For a TV that does not have one, a small streaming stick or a
 Raspberry Pi in kiosk mode pointed at `/tv` does.
 
@@ -170,6 +173,11 @@ docker compose exec app node tools/reset-password.mjs someone@church.org
 
 To choose the password instead, pipe it in: `echo 'a new password' | docker compose exec -T app
 node tools/reset-password.mjs someone@church.org`.
+
+## Health check
+
+`GET /api/health` answers `200` when the app and its database work, and `503` when the database
+does not answer. The Docker image uses it, and so can an uptime monitor.
 
 ## Run without Docker
 

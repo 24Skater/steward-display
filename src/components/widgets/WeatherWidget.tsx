@@ -1,5 +1,6 @@
 import { describeWeather } from "@/lib/weather-codes";
 import { isFresh, placeOf, useWeather, type WeatherConfig } from "@/lib/weather";
+import { textSize } from "@/lib/textSize";
 import { SetupHint } from "./SetupHint";
 
 export type { WeatherConfig };
@@ -31,20 +32,20 @@ export function WeatherWidget({ config }: { config: WeatherConfig }) {
   const { label, Icon } = describeWeather(report.code, report.isDay);
   const degree = report.units === "celsius" ? "°C" : "°F";
   return (
-    <div className="flex h-full w-full flex-col justify-center gap-3 p-4">
+    <div className="flex h-full w-full flex-col justify-center gap-2 p-3">
       <div className="flex items-center gap-4">
-        <Icon className="shrink-0" style={{ width: "clamp(2rem, 16cqw, 7rem)", height: "auto" }} />
+        <Icon className="shrink-0" style={{ width: "min(16cqw, 24cqh)", height: "auto" }} />
         <div className="min-w-0">
           <p
             className="font-bold leading-none tabular-nums"
-            style={{ fontSize: "clamp(2rem, 18cqw, 9rem)" }}
+            style={{ fontSize: "min(18cqw, 24cqh)" }}
           >
             {report.temperature}
             <span className="align-top opacity-70" style={{ fontSize: "0.4em" }}>
               {degree}
             </span>
           </p>
-          <p className="truncate opacity-80" style={{ fontSize: "clamp(0.875rem, 4cqw, 2rem)" }}>
+          <p className="truncate opacity-80" style={{ fontSize: textSize(2) }}>
             {label} · {place.name}
           </p>
         </div>
@@ -52,7 +53,7 @@ export function WeatherWidget({ config }: { config: WeatherConfig }) {
       {config.showForecast !== false && report.daily.length > 0 && (
         <ul
           className="flex justify-between gap-2 tabular-nums"
-          style={{ fontSize: "clamp(0.75rem, 3.2cqw, 1.5rem)" }}
+          style={{ fontSize: "max(1.25rem, min(3.2cqw, 8cqh))" }}
           aria-label="Forecast"
         >
           {report.daily.map((day) => {
@@ -60,7 +61,7 @@ export function WeatherWidget({ config }: { config: WeatherConfig }) {
             return (
               <li key={day.date} className="flex flex-col items-center gap-1">
                 <span className="opacity-70">{DAY.format(new Date(`${day.date}T12:00:00Z`))}</span>
-                <DayIcon aria-label={dayLabel} style={{ width: "1.6em", height: "1.6em" }} />
+                <DayIcon aria-label={dayLabel} style={{ width: "1.4em", height: "1.4em" }} />
                 <span>
                   {day.high}° <span className="opacity-60">{day.low}°</span>
                 </span>
@@ -69,7 +70,7 @@ export function WeatherWidget({ config }: { config: WeatherConfig }) {
           })}
         </ul>
       )}
-      <p className="text-right opacity-40" style={{ fontSize: "clamp(0.5rem, 1.6cqw, 0.75rem)" }}>
+      <p className="text-right opacity-40" style={{ fontSize: "0.75rem" }}>
         Weather: Open-Meteo.com
       </p>
     </div>

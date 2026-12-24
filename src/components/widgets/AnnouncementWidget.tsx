@@ -1,3 +1,4 @@
+import { textSize } from "@/lib/textSize";
 import { SetupHint } from "./SetupHint";
 
 export interface AnnouncementConfig {
@@ -5,10 +6,10 @@ export interface AnnouncementConfig {
   body?: string;
   align?: "left" | "center" | "right";
   titleColor?: string;
-  titleSize?: number; // cqw units, default 5
+  titleSize?: number; // see textSize, default 5
   titleWeight?: number; // 100-900, default 700
   bodyColor?: string;
-  bodySize?: number; // cqw units, default 3
+  bodySize?: number; // see textSize, default 3
   spacing?: number; // px gap between title and body, default 12
   titleLineHeight?: number; // unitless, default 1.1
   bodyLineHeight?: number; // unitless, default 1.4
@@ -21,8 +22,6 @@ export interface AnnouncementConfig {
 export function AnnouncementWidget({ config }: { config: AnnouncementConfig }) {
   if (!config.title && !config.body) return <SetupHint>Add an announcement</SetupHint>;
   const align = config.align ?? "center";
-  const titleCqw = config.titleSize ?? 5;
-  const bodyCqw = config.bodySize ?? 3;
   const gap = config.spacing ?? 12;
   return (
     <div className={`flex h-full w-full flex-col justify-center p-6 text-${align}`}>
@@ -30,7 +29,7 @@ export function AnnouncementWidget({ config }: { config: AnnouncementConfig }) {
         <h3
           className=""
           style={{
-            fontSize: `clamp(1rem, ${titleCqw}cqw, ${Math.max(2, titleCqw * 0.6)}rem)`,
+            fontSize: textSize(config.titleSize ?? 5),
             color: config.titleColor || undefined,
             fontWeight: config.titleWeight ?? 700,
             lineHeight: config.titleLineHeight ?? 1.1,
@@ -53,7 +52,7 @@ export function AnnouncementWidget({ config }: { config: AnnouncementConfig }) {
         <p
           className=""
           style={{
-            fontSize: `clamp(0.8rem, ${bodyCqw}cqw, ${Math.max(1.25, bodyCqw * 0.6)}rem)`,
+            fontSize: textSize(config.bodySize ?? 3),
             color: config.bodyColor || undefined,
             opacity: config.bodyColor ? 1 : 0.9,
             lineHeight: config.bodyLineHeight ?? 1.4,
