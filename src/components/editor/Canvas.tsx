@@ -12,8 +12,9 @@ import {
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Screen, WidgetInstance } from "@/types";
-import { getScreenDimensions } from "@/types";
+import { getCanvasSize, getScreenDimensions } from "@/types";
 import { GRID_COLS, GRID_ROWS } from "@/lib/gridConstants";
+import { getWidgetDefinition } from "@/lib/widgetRegistry";
 import { WidgetRenderer } from "./WidgetRenderer";
 import { useEditorStore } from "@/store/editorStore";
 import { useScreenStore } from "@/store/screenStore";
@@ -52,7 +53,10 @@ function WidgetTile({
   const updateWidget = useScreenStore((s) => s.updateWidget);
   const [resizing, setResizing] = useState<ResizeDir | null>(null);
 
-  const style: React.CSSProperties = {
+  // One pixel on the monitor, however far the canvas is zoomed out.
+  const px = 1 / effective;
+  const style = {
+    "--px": `${px}px`,
     position: "absolute",
     left: widget.x * cellW,
     top: widget.y * cellH,
@@ -64,7 +68,7 @@ function WidgetTile({
     transition: isDragging ? "none" : "box-shadow 120ms ease, opacity 120ms ease",
     willChange: isDragging ? "transform" : undefined,
     cursor: isDragging ? "grabbing" : undefined,
-  };
+  } as React.CSSProperties;
 
   const startResize = (dir: ResizeDir) => (e: React.PointerEvent) => {
     e.stopPropagation();
@@ -120,20 +124,24 @@ function WidgetTile({
         e.stopPropagation();
         onSelect(widget.id, e.shiftKey);
       }}
-      className={
-        "outline-none " +
-        (isDragging
-          ? "ring-2 ring-blue shadow-steward-lg"
-          : selected
-            ? "ring-2 ring-blue ring-offset-2 ring-offset-transparent shadow-steward-md"
-            : "ring-1 ring-white/15 hover:ring-blue/60")
-      }
+      data-selected={selected || isDragging || undefined}
+      className="widget-tile"
     >
       <div
-        className={"h-full w-full " + (isDragging ? "cursor-grabbing" : "cursor-grab")}
+        className={"h-full w-full outline-none " + (isDragging ? "cursor-grabbing" : "cursor-grab")}
         {...listeners}
         {...attributes}
+        aria-pressed={selected}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          onSelect(widget.id, e.shiftKey);
+        }}
       >
+        {/* Read out before the widget's own words, which tell two of a kind apart. */}
+        <span className="sr-only">
+          {getWidgetDefinition(widget.widgetType)?.label ?? "Unknown"} widget:
+        </span>
         <div
           className={isDragging ? "pointer-events-none select-none h-full w-full" : "h-full w-full"}
         >
@@ -144,25 +152,24 @@ function WidgetTile({
         <>
           {(["nw", "n", "ne", "e", "se", "s", "sw", "w"] as ResizeDir[]).map((dir) => {
             const pos: Record<ResizeDir, React.CSSProperties> = {
-              nw: { left: -5, top: -5 },
-              n: { left: "50%", top: -5, transform: "translateX(-50%)" },
-              ne: { right: -5, top: -5 },
-              e: { right: -5, top: "50%", transform: "translateY(-50%)" },
-              se: { right: -5, bottom: -5 },
-              s: { left: "50%", bottom: -5, transform: "translateX(-50%)" },
-              sw: { left: -5, bottom: -5 },
-              w: { left: -5, top: "50%", transform: "translateY(-50%)" },
+              nw: { left: -5 * px, top: -5 * px },
+              n: { left: "50%", top: -5 * px, transform: "translateX(-50%)" },
+              ne: { right: -5 * px, top: -5 * px },
+              e: { right: -5 * px, top: "50%", transform: "translateY(-50%)" },
+              se: { right: -5 * px, bottom: -5 * px },
+              s: { left: "50%", bottom: -5 * px, transform: "translateX(-50%)" },
+              sw: { left: -5 * px, bottom: -5 * px },
+              w: { left: -5 * px, top: "50%", transform: "translateY(-50%)" },
             };
             return (
               <span
                 key={dir}
                 onPointerDown={startResize(dir)}
                 className={
-                  "absolute z-20 h-2.5 w-2.5 rounded-sm border border-blue bg-card " +
-                  handleCursors[dir]
+                  "absolute z-20 rounded-[20%] border-violet bg-card " + handleCursors[dir]
                 }
-                style={pos[dir]}
-                aria-label={`Resize ${dir}`}
+                style={{ ...pos[dir], width: 10 * px, height: 10 * px, borderWidth: 1.5 * px }}
+                aria-hidden
               />
             );
           })}
@@ -193,7 +200,7 @@ function CanvasStage({
   const toggleSelect = useEditorStore((s) => s.toggleSelect);
   const select = useEditorStore((s) => s.select);
   const dragPreview = useEditorStore((s) => s.dragPreview);
-  const dims = getScreenDimensions(screen);
+  const dims = getCanvasSize(screen);
 
   // Compute snap-alignment guides: when the dragged widget's edges/centers match
   // another widget's edges/centers (or the canvas edges/center) within the snap grid,
@@ -256,12 +263,12 @@ function CanvasStage({
       )}
       {showAlignment && (
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-blue/60" />
-          <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-blue/60" />
-          <div className="absolute left-1/3 top-0 h-full w-px bg-blue/25" />
-          <div className="absolute left-2/3 top-0 h-full w-px bg-blue/25" />
-          <div className="absolute left-0 top-1/3 h-px w-full bg-blue/25" />
-          <div className="absolute left-0 top-2/3 h-px w-full bg-blue/25" />
+          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-violet/60" />
+          <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-violet/60" />
+          <div className="absolute left-1/3 top-0 h-full w-px bg-violet/25" />
+          <div className="absolute left-2/3 top-0 h-full w-px bg-violet/25" />
+          <div className="absolute left-0 top-1/3 h-px w-full bg-violet/25" />
+          <div className="absolute left-0 top-2/3 h-px w-full bg-violet/25" />
         </div>
       )}
       {/* Rulers along the top and left edge of the stage */}
@@ -325,19 +332,19 @@ function CanvasStage({
           {guides.v.map((c) => (
             <div
               key={`gv-${c}`}
-              className="absolute top-0 h-full bg-[#FF3B82]"
+              className="absolute top-0 h-full bg-violet"
               style={{ left: c * cellW, width: Math.max(1, 1 / effective) }}
             />
           ))}
           {guides.h.map((r) => (
             <div
               key={`gh-${r}`}
-              className="absolute left-0 w-full bg-[#FF3B82]"
+              className="absolute left-0 w-full bg-violet"
               style={{ top: r * cellH, height: Math.max(1, 1 / effective) }}
             />
           ))}
           <div
-            className="absolute border border-blue/70 bg-blue/10"
+            className="absolute border border-violet/70 bg-violet/10"
             style={{
               left: dragPreview.x * cellW,
               top: dragPreview.y * cellH,
@@ -366,7 +373,8 @@ function CanvasStage({
 }
 
 export function Canvas({ screen }: { screen: Screen }) {
-  const dims = getScreenDimensions(screen);
+  const dims = getCanvasSize(screen);
+  const resolution = getScreenDimensions(screen);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [autoZoom, setAutoZoom] = useState(0.5);
   const zoom = useEditorStore((s) => s.zoom);
@@ -567,16 +575,20 @@ export function Canvas({ screen }: { screen: Screen }) {
 
       <div className="pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs shadow-steward-md">
         <span className="font-medium text-muted-foreground">
-          {dims.w}×{dims.h}
+          {resolution.w}×{resolution.h}
         </span>
         <span className="text-border">|</span>
         <Tooltip>
           <TooltipTrigger asChild>
             <button
               onClick={toggleGrid}
+              aria-label="Grid"
+              aria-pressed={showGrid}
               className={
                 "inline-flex h-6 w-6 items-center justify-center rounded-full " +
-                (showGrid ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted")
+                (showGrid
+                  ? "bg-violet text-violet-foreground"
+                  : "text-muted-foreground hover:bg-muted")
               }
             >
               <Grid3x3 className="h-3.5 w-3.5" />
@@ -611,9 +623,13 @@ export function Canvas({ screen }: { screen: Screen }) {
           <TooltipTrigger asChild>
             <button
               onClick={toggleSnap}
+              aria-label="Snap to grid"
+              aria-pressed={snapToGrid}
               className={
                 "inline-flex h-6 w-6 items-center justify-center rounded-full " +
-                (snapToGrid ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted")
+                (snapToGrid
+                  ? "bg-violet text-violet-foreground"
+                  : "text-muted-foreground hover:bg-muted")
               }
             >
               <Magnet className="h-3.5 w-3.5" />
@@ -648,9 +664,13 @@ export function Canvas({ screen }: { screen: Screen }) {
           <TooltipTrigger asChild>
             <button
               onClick={toggleAlignment}
+              aria-label="Alignment guides"
+              aria-pressed={showAlignment}
               className={
                 "inline-flex h-6 w-6 items-center justify-center rounded-full " +
-                (showAlignment ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted")
+                (showAlignment
+                  ? "bg-violet text-violet-foreground"
+                  : "text-muted-foreground hover:bg-muted")
               }
             >
               <AlignCenterVertical className="h-3.5 w-3.5" />
@@ -665,9 +685,13 @@ export function Canvas({ screen }: { screen: Screen }) {
           <TooltipTrigger asChild>
             <button
               onClick={toggleRulers}
+              aria-label="Rulers"
+              aria-pressed={showRulers}
               className={
                 "inline-flex h-6 w-6 items-center justify-center rounded-full " +
-                (showRulers ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted")
+                (showRulers
+                  ? "bg-violet text-violet-foreground"
+                  : "text-muted-foreground hover:bg-muted")
               }
             >
               <Ruler className="h-3.5 w-3.5" />
@@ -684,7 +708,7 @@ export function Canvas({ screen }: { screen: Screen }) {
             <TooltipTrigger asChild>
               <button
                 onClick={() => setZoom(z)}
-                className={`rounded-full px-2 py-0.5 ${Math.abs(zoom - z) < 0.01 ? "bg-blue text-white" : "text-muted-foreground hover:bg-muted"}`}
+                className={`rounded-full px-2 py-0.5 ${Math.abs(zoom - z) < 0.01 ? "bg-violet text-violet-foreground" : "text-muted-foreground hover:bg-muted"}`}
               >
                 {Math.round(z * 100)}%
               </button>
@@ -698,6 +722,7 @@ export function Canvas({ screen }: { screen: Screen }) {
           <TooltipTrigger asChild>
             <button
               onClick={() => setZoom(autoZoom)}
+              aria-label="Fit to screen"
               className="rounded-full px-2 py-0.5 text-muted-foreground hover:bg-muted"
             >
               <Maximize2 className="inline h-3 w-3" />
@@ -714,6 +739,7 @@ export function Canvas({ screen }: { screen: Screen }) {
           <TooltipTrigger asChild>
             <button
               onClick={() => setZoom(1)}
+              aria-label="Actual size"
               className="rounded-full px-2 py-0.5 text-muted-foreground hover:bg-muted"
             >
               <Minimize2 className="inline h-3 w-3" />
@@ -730,6 +756,7 @@ export function Canvas({ screen }: { screen: Screen }) {
         <Tooltip>
           <TooltipTrigger asChild>
             <button
+              aria-label="Undo"
               onClick={() => {
                 const prev = undo();
                 if (prev) setWidgets(screen.id, prev);
@@ -749,6 +776,7 @@ export function Canvas({ screen }: { screen: Screen }) {
         <Tooltip>
           <TooltipTrigger asChild>
             <button
+              aria-label="Redo"
               onClick={() => {
                 const next = redo();
                 if (next) setWidgets(screen.id, next);

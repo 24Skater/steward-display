@@ -7,7 +7,7 @@ const DEFAULT_SETTINGS: Settings = {
   timezone: typeof Intl !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone : "UTC",
   theme: "light",
   defaultOrientation: "landscape",
-  defaultBackground: "#0B1220",
+  defaultBackground: "#0D1B2E",
   defaultGridSize: 1,
   defaultSnapStep: 4,
   maxGridHistorySize: 10,

@@ -33,7 +33,7 @@ export function ClockWidget({ config }: { config: ClockConfig }) {
     <div className="flex h-full w-full items-center justify-center">
       <div
         className="flex items-baseline gap-1 font-bold leading-none tabular-nums"
-        style={{ fontSize: "clamp(2rem, 18cqw, 12rem)" }}
+        style={{ fontSize: "min(18cqw, 70cqh)" }}
       >
         <span>
           {hours}:{mm}

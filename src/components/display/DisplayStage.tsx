@@ -5,7 +5,7 @@ import { DisplayModeContext } from "@/lib/displayMode";
 import { TimeZoneContext } from "@/lib/timezone";
 import { WeatherReportsContext, type WeatherReport } from "@/lib/weather";
 import { GRID_COLS, GRID_ROWS } from "@/lib/gridConstants";
-import { getScreenDimensions, type Screen } from "@/types";
+import { getCanvasSize, type Screen } from "@/types";
 
 /**
  * What a TV draws: a screen scaled to fit, or a quiet branded slate. Shared by
@@ -13,7 +13,7 @@ import { getScreenDimensions, type Screen } from "@/types";
  */
 
 function useFitScale(screen: Screen) {
-  const dims = getScreenDimensions(screen);
+  const dims = getCanvasSize(screen);
   const [scale, setScale] = useState(1);
   useEffect(() => {
     const fit = () => setScale(Math.min(window.innerWidth / dims.w, window.innerHeight / dims.h));

@@ -23,12 +23,13 @@ import { LayoutTemplatePicker } from "@/components/editor/LayoutTemplates";
 import { instantiateTemplate, type LayoutTemplate } from "@/lib/layoutTemplates";
 import { useScreenStore } from "@/store/screenStore";
 import { useEditorStore } from "@/store/editorStore";
-import { getScreenDimensions, type WidgetType } from "@/types";
+import { getCanvasSize, type WidgetType } from "@/types";
 import { getWidgetDefinition } from "@/lib/widgetRegistry";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { CONTENT_WIDGETS } from "@/components/editor/WidgetContentForm";
 import { MonitorOff } from "lucide-react";
+import { freeSpot } from "@/lib/freeSpot";
 import { INTERACTIVE_GUARD_SELECTOR } from "@/lib/keyboardGuard";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -142,7 +143,7 @@ function EditorPage() {
     );
   }
 
-  const dims = getScreenDimensions(screen);
+  const dims = getCanvasSize(screen);
   const cellW = dims.w / GRID_COLS;
   const cellH = dims.h / GRID_ROWS;
   const effective = zoom || 0.5;
@@ -225,7 +226,9 @@ function EditorPage() {
   };
 
   const handleAdd = (type: WidgetType) => {
-    const w = addWidget(screen.id, type, { x: 6, y: 4 });
+    const size = getWidgetDefinition(type)?.defaultSize ?? { w: 6, h: 4 };
+    pushHistory(screen.widgets);
+    const w = addWidget(screen.id, type, freeSpot(screen.widgets, size));
     if (w) select([w.id]);
   };
 
@@ -239,7 +242,7 @@ function EditorPage() {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="flex h-[calc(100vh-3.5rem)] flex-col">
+      <main className="flex h-[calc(100vh-3.5rem)] flex-col">
         <div className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-4">
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="sm" asChild>
@@ -260,18 +263,23 @@ function EditorPage() {
                   if (e.key === "Enter") (e.target as HTMLInputElement).blur();
                   if (e.key === "Escape") setEditingName(false);
                 }}
+                aria-label="Screen name"
                 className="h-8 w-64"
               />
             ) : (
-              <button
-                className="rounded-md px-2 py-1 text-sm font-semibold hover:bg-muted"
-                onClick={() => {
-                  setDraftName(screen.name);
-                  setEditingName(true);
-                }}
-              >
-                {screen.name}
-              </button>
+              <h1>
+                {" "}
+                <button
+                  className="rounded-md px-2 py-1 text-sm font-semibold hover:bg-muted"
+                  onClick={() => {
+                    setDraftName(screen.name);
+                    setEditingName(true);
+                  }}
+                >
+                  {screen.name}
+                  <span className="sr-only">, rename</span>
+                </button>
+              </h1>
             )}
             <SaveIndicator status={saveStatus} />
           </div>
@@ -307,6 +315,12 @@ function EditorPage() {
             setDragPreview(null);
           }}
           modifiers={[snapModifier]}
+          accessibility={{
+            screenReaderInstructions: {
+              draggable:
+                "In the widget list, press Enter to add one. On the screen, press Enter to select a widget, then the arrow keys to move it. Its size is under Layout.",
+            },
+          }}
         >
           <div className="flex flex-1 overflow-hidden">
             <WidgetPanel onAdd={handleAdd} />
@@ -329,7 +343,7 @@ function EditorPage() {
 
           <DragOverlay>
             {activeDrag?.source === "palette" && activeDrag.widgetType && (
-              <div className="rounded-md border border-blue bg-card px-3 py-2 text-sm font-medium shadow-steward-md">
+              <div className="rounded-md border border-violet bg-card px-3 py-2 text-sm font-medium shadow-steward-md">
                 {getWidgetDefinition(activeDrag.widgetType)?.label}
               </div>
             )}
@@ -342,6 +356,7 @@ function EditorPage() {
               <DialogTitle>Keyboard shortcuts</DialogTitle>
             </DialogHeader>
             <Input
+              aria-label="Search shortcuts"
               placeholder="Search shortcuts…"
               value={shortcutQuery}
               onChange={(e) => setShortcutQuery(e.target.value)}
@@ -370,7 +385,7 @@ function EditorPage() {
             </Tabs>
           </DialogContent>
         </Dialog>
-      </div>
+      </main>
     </TooltipProvider>
   );
 }
@@ -383,6 +398,7 @@ const SHORTCUTS = [
   { keys: "⌘/Ctrl + Y", action: "Redo", category: "edit" },
   { keys: "⇧ + ⌘/Ctrl + Z", action: "Redo", category: "edit" },
   { keys: "Click", action: "Select widget", category: "canvas" },
+  { keys: "Tab, then Enter", action: "Select widget by keyboard", category: "canvas" },
   { keys: "⇧ + Click", action: "Add to selection", category: "canvas" },
   { keys: "Drag", action: "Move widget", category: "canvas" },
   { keys: "Drag handle", action: "Resize widget", category: "canvas" },

@@ -34,7 +34,7 @@ function NewScreenPage() {
   const [resolution, setResolution] = useState<ScreenResolution>("1920x1080");
   const [customWidth, setCustomWidth] = useState(1920);
   const [customHeight, setCustomHeight] = useState(1080);
-  const [backgroundColor, setBackgroundColor] = useState("#0B1220");
+  const [backgroundColor, setBackgroundColor] = useState("#0D1B2E");
 
   const [busy, setBusy] = useState(false);
 
@@ -106,7 +106,7 @@ function NewScreenPage() {
                 value={orientation}
                 onValueChange={(v) => setOrientation(v as "landscape" | "portrait")}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Orientation">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -121,7 +121,7 @@ function NewScreenPage() {
                 value={resolution}
                 onValueChange={(v) => setResolution(v as ScreenResolution)}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Resolution">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -139,6 +139,7 @@ function NewScreenPage() {
               <div className="space-y-1.5">
                 <Label>Width</Label>
                 <Input
+                  aria-label="Width"
                   type="number"
                   value={customWidth}
                   onChange={(e) => setCustomWidth(Number(e.target.value))}
@@ -147,6 +148,7 @@ function NewScreenPage() {
               <div className="space-y-1.5">
                 <Label>Height</Label>
                 <Input
+                  aria-label="Height"
                   type="number"
                   value={customHeight}
                   onChange={(e) => setCustomHeight(Number(e.target.value))}
@@ -166,6 +168,7 @@ function NewScreenPage() {
                 aria-label="Background color"
               />
               <Input
+                aria-label="Background color code"
                 value={backgroundColor}
                 onChange={(e) => setBackgroundColor(e.target.value)}
                 className="flex-1"

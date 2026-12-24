@@ -95,12 +95,13 @@ function PresetsPage() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            aria-label="Search presets"
             placeholder="Search presets…"
             className="pl-9"
           />
         </div>
         <Select value={typeFilter} onValueChange={(v) => setTypeFilter(v as string | "all")}>
-          <SelectTrigger className="w-full sm:w-52">
+          <SelectTrigger aria-label="Widget type" className="w-full sm:w-52">
             <SelectValue placeholder="All widget types" />
           </SelectTrigger>
           <SelectContent>

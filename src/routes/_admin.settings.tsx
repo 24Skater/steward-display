@@ -631,7 +631,7 @@ function SettingsPage() {
               value={defaultOrientation}
               onValueChange={(v) => update({ defaultOrientation: v as "landscape" | "portrait" })}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Default orientation">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -643,6 +643,7 @@ function SettingsPage() {
           <div className="space-y-1.5">
             <Label>Default background</Label>
             <Input
+              aria-label="Default background"
               value={defaultBackground}
               onChange={(e) => update({ defaultBackground: e.target.value })}
             />
@@ -653,7 +654,7 @@ function SettingsPage() {
               value={String(defaultGridSize)}
               onValueChange={(v) => update({ defaultGridSize: Number(v) })}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Default grid size (cells)">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -671,7 +672,7 @@ function SettingsPage() {
               value={String(defaultSnapStep)}
               onValueChange={(v) => update({ defaultSnapStep: Number(v) })}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Default snap step (cells)">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

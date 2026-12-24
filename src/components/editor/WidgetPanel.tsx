@@ -16,12 +16,12 @@ function PaletteItem({ def, onAdd }: { def: WidgetDefinition; onAdd: (t: WidgetT
       ref={setNodeRef}
       {...listeners}
       {...attributes}
-      onDoubleClick={() => onAdd(def.type)}
-      className={`group flex w-full items-center gap-3 rounded-md border border-border bg-card p-2 text-left transition-colors hover:border-blue hover:bg-accent ${
+      onClick={() => onAdd(def.type)}
+      className={`group flex w-full items-center gap-3 rounded-md border border-border bg-card p-2 text-left transition-colors hover:border-violet hover:bg-accent ${
         isDragging ? "opacity-50" : ""
       }`}
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-foreground group-hover:bg-blue group-hover:text-white">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-foreground group-hover:bg-violet group-hover:text-violet-foreground">
         <Icon className="h-4 w-4" />
       </span>
       <span className="min-w-0 flex-1">
@@ -47,12 +47,14 @@ export function WidgetPanel({ onAdd }: { onAdd: (t: WidgetType) => void }) {
         <div className="relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Search widgets"
             placeholder="Search widgets"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             className="pl-8"
           />
         </div>
+        <p className="mt-2 text-xs text-muted-foreground">Click to add, or drag into place.</p>
       </div>
       <div className="flex-1 overflow-y-auto p-3">
         {WIDGET_CATEGORIES.map((cat) => {

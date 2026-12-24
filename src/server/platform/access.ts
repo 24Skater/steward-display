@@ -75,7 +75,7 @@ export function renderSubscriptionPage(
       h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
       p { color: #57647a; margin: 0 0 1.5rem; }
       a { display: inline-block; padding: 0.5rem 1rem; border-radius: 0.375rem; text-decoration: none; }
-      .primary { background: #1b2a41; color: #fff; }
+      .primary { background: #0d1b2e; color: #fff; }
     </style>
   </head>
   <body>

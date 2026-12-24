@@ -17,5 +17,8 @@ export default defineConfig({
     // Integration files share one database; run files one at a time.
     fileParallelism: false,
     testTimeout: 20_000,
+    // The server guards church data, so it is held to 80%. The rest of the app runs in the
+    // browser, where the tests in e2e/ exercise it.
+    coverage: { include: ["src/server/**/*.ts"], thresholds: { lines: 80, statements: 80 } },
   },
 });

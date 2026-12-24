@@ -31,6 +31,8 @@ database they are allowed to wipe; without it they are skipped locally and fail 
 bring that database's schema up to date with `scripts/migrate.mjs`, the same runner the Docker
 image uses.
 
+`bun run test:coverage` also measures coverage. CI fails when `src/server/` drops below 80%.
+
 Browser tests (`e2e/`) run against the production build and set up a church in a database of
 their own:
 
@@ -40,6 +42,8 @@ bunx playwright install chromium
 bun run build
 E2E_DATABASE_URL="postgresql://display:display@localhost:5432/display_e2e" bun run test:e2e
 ```
+
+To run two sets at once, give each its own database and its own `E2E_PORT`.
 
 ## How the server is laid out
 

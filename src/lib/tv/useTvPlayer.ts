@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import type { Screen } from "@/types";
 import type { WeatherReport } from "@/lib/weather";
+import { BUILD_HEADER, shouldReload } from "./build";
 
 /**
  * The paired TV's loop.
@@ -30,6 +31,7 @@ const KEYS = {
   token: "steward.tv.token",
   payload: "steward.tv.payload",
   etag: "steward.tv.etag",
+  triedBuild: "steward.tv.tried-build",
 } as const;
 
 export const SCREEN_POLL_MS = 30_000;
@@ -113,6 +115,12 @@ export function useTvPlayer(): TvState {
           setState((s) => (s.mode === "paired" && s.offline ? { ...s, offline: false } : s));
         } else {
           throw new Error(`HTTP ${response.status}`);
+        }
+        const build = response.headers.get(BUILD_HEADER);
+        if (shouldReload(build, read(KEYS.triedBuild))) {
+          write(KEYS.triedBuild, build);
+          // Without storage nothing would remember the try, and the TV could loop.
+          if (read(KEYS.triedBuild) === build) return window.location.reload();
         }
       } catch {
         failures.current++;

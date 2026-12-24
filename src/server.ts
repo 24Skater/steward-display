@@ -3,6 +3,8 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { bodySizeRefusal, isSameOriginWrite, isSetupPath } from "./server/gate";
+import { contentSecurityPolicy, runWithNonce } from "./server/csp";
+import { healthResponse } from "./server/health";
 import { announceSetupCode } from "./server/setup-code";
 import { runInOrg } from "./server/org-context";
 import { resolveOrg } from "./server/org-resolver";
@@ -57,9 +59,10 @@ const BASELINE_HEADERS: Record<string, string> = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
   "x-frame-options": "SAMEORIGIN",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
 };
 
-function withBaselineHeaders(response: Response): Response {
+function withBaselineHeaders(response: Response, nonce: string): Response {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(BASELINE_HEADERS)) {
     if (!headers.has(name)) headers.set(name, value);
@@ -67,6 +70,10 @@ function withBaselineHeaders(response: Response): Response {
   // Pages and server functions carry one person's data: no shared cache may
   // keep them. Static assets set their own caching and never come through here.
   if (!headers.has("cache-control")) headers.set("cache-control", "private, no-store");
+  // Vite's development pages carry inline scripts of their own, without the nonce.
+  if (import.meta.env.PROD && headers.get("content-type")?.includes("text/html")) {
+    headers.set("content-security-policy", contentSecurityPolicy(nonce));
+  }
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -104,6 +111,11 @@ async function handle(request: Request, env: unknown, ctx: unknown): Promise<Res
   const sizeRefusal = bodySizeRefusal(request);
   if (sizeRefusal) return plainResponse(sizeRefusal, "That request body is not acceptable.");
 
+  // Before the hostname picks a church: Docker asks from inside, by address.
+  if (request.method === "GET" && new URL(request.url).pathname === "/api/health") {
+    return healthResponse();
+  }
+
   const handler = await getServerEntry();
   const run = async () =>
     normalizeCatastrophicSsrResponse(request, await handler.fetch(request, env, ctx));
@@ -132,17 +144,20 @@ async function handle(request: Request, env: unknown, ctx: unknown): Promise<Res
 }
 
 export default {
-  async fetch(request: Request, env: unknown, ctx: unknown) {
-    try {
-      return withBaselineHeaders(await handle(request, env, ctx));
-    } catch (error) {
-      console.error(error);
-      return withBaselineHeaders(
-        new Response(renderErrorPage(), {
-          status: 500,
-          headers: { "content-type": "text/html; charset=utf-8" },
-        }),
-      );
-    }
+  fetch(request: Request, env: unknown, ctx: unknown) {
+    return runWithNonce(async (nonce) => {
+      try {
+        return withBaselineHeaders(await handle(request, env, ctx), nonce);
+      } catch (error) {
+        console.error(error);
+        return withBaselineHeaders(
+          new Response(renderErrorPage(), {
+            status: 500,
+            headers: { "content-type": "text/html; charset=utf-8" },
+          }),
+          nonce,
+        );
+      }
+    });
   },
 };
